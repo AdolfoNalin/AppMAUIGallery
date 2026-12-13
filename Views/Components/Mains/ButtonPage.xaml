@@ -1,0 +1,21 @@
+<ContentPage
+    x:Class="AppMAUIGallery.Views.Components.Mains.ButtonPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="ButtonPage">
+    <VerticalStackLayout Padding="10">
+        <Label x:Name="lblLog" />
+        <Button
+            Clicked="Button_Clicked"
+            ContentLayout="Right, 20"
+            CornerRadius="20"
+            FontAttributes="Bold"
+            HeightRequest="60"
+            HorizontalOptions="Center"
+            ImageSource="dotnet_bot.png"
+            Pressed="Button_Pressed"
+            Released="Button_Released"
+            Text="Clique-me"
+            TextTransform="Lowercase" />
+    </VerticalStackLayout>
+</ContentPage>

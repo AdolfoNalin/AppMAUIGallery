@@ -1,0 +1,54 @@
+<ContentPage
+    x:Class="AppMAUIGallery.Views.Components.Forms.RadioButtonPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="RadioButtonPage">
+    <VerticalStackLayout Padding="10" Spacing="20">
+        <StackLayout RadioButtonGroup.GroupName="ask01">
+
+            <Label
+                HorizontalOptions="Start"
+                Text="Qual linguagem você mais gosta?"
+                VerticalOptions="Start" />
+
+            <RadioButton Content="C#" />
+            <RadioButton Content="Java" />
+            <RadioButton Content="PHP" />
+        </StackLayout>
+        <StackLayout RadioButtonGroup.GroupName="ask02">
+
+            <Label
+                HorizontalOptions="Start"
+                Text="Qual linguagem você menos gosta?"
+                VerticalOptions="Start" />
+
+            <RadioButton
+                Padding="20"
+                BorderColor="Red"
+                BorderWidth="2"
+                Content="C#"
+                CornerRadius="12" />
+            <RadioButton Content="Java" />
+            <RadioButton Content="PHP" />
+        </StackLayout>
+        <StackLayout RadioButtonGroup.GroupName="ask03">
+
+            <Label
+                HorizontalOptions="Start"
+                Text="Qual é o mascote do .NET MAUI?"
+                VerticalOptions="Start" />
+
+            <RadioButton CheckedChanged="RadioButton_CheckedChanged" Value="Robot">
+                <RadioButton.Content>
+                    <HorizontalStackLayout>
+                        <Label Text="C#" />
+                        <Image HeightRequest="100" Source="dotnet_bot.png" />
+                    </HorizontalStackLayout>
+                </RadioButton.Content>
+            </RadioButton>
+
+            <RadioButton />
+            <RadioButton />
+        </StackLayout>
+    </VerticalStackLayout>
+</ContentPage>

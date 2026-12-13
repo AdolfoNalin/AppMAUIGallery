@@ -1,0 +1,25 @@
+<ContentPage
+    x:Class="AppMAUIGallery.Views.Components.Forms.PickerPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="PickerPage">
+    <VerticalStackLayout Padding="10" Spacing="10">
+        <Picker
+            Title="Estatus Civil"
+            FontAttributes="Bold"
+            HorizontalOptions="Center"
+            TitleColor="White"
+            VerticalOptions="Center"
+            SelectedIndexChanged="Picker_SelectedIndexChanged">
+            <Picker.ItemsSource>
+                <x:Array Type="{x:Type x:String}">
+                    <x:String>Solteiro</x:String>
+                    <x:String>Casado</x:String>
+                    <x:String>Divorciado</x:String>
+                    <x:String>Empresa</x:String>
+                    <x:String />
+                </x:Array>
+            </Picker.ItemsSource>
+        </Picker>
+    </VerticalStackLayout>
+</ContentPage>

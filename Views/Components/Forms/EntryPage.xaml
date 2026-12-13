@@ -1,0 +1,28 @@
+<ContentPage
+    x:Class="AppMAUIGallery.Views.Components.Forms.EntryPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="EntryPage">
+    <VerticalStackLayout Padding="10">
+        <Label
+            HorizontalOptions="Start"
+            Text="Digite o seu nome:"
+            VerticalOptions="Center"  />
+        <Entry
+            ClearButtonVisibility="WhileEditing"
+            Completed="Entry_Completed"
+            CursorPosition="0"
+            IsPassword="False"
+            IsReadOnly="True"
+            IsSpellCheckEnabled="True"
+            IsTextPredictionEnabled="True"
+            Keyboard="Chat"
+            MaxLength="50"
+            Placeholder="Digite o seu nome"
+            PlaceholderColor="Gray"
+            ReturnType="Next"
+            SelectionLength="18"
+            TextChanged="Entry_TextChanged"
+            TextTransform="Uppercase" />
+    </VerticalStackLayout>
+</ContentPage>
