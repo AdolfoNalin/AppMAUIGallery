@@ -3,24 +3,226 @@
     x:Class="AppMAUIGallery.Views.Layouts.AbsoluteLayoutPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    Title="AbsoluteLayoutPage">
+    Title="AbsoluteLayout">
 
-    <AbsoluteLayout >
-        <Label
-            AbsoluteLayout.LayoutBounds="50,0, 50, 50"
-            BackgroundColor="NavajoWhite"
-            Text="Olá mundo"
-            TextColor="Black" />
+    <ContentPage.Resources>
+        <Style x:Key="SectionTitle" TargetType="Label">
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
 
-        <Button
-            AbsoluteLayout.LayoutBounds="0.5,0.5,200,60"
-            AbsoluteLayout.LayoutFlags="PositionProportional"
-            Text="Clique em mim" />
+        <Style x:Key="SectionDescription" TargetType="Label">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Opacity" Value="0.8" />
+        </Style>
 
-        <BoxView AbsoluteLayout.LayoutBounds="150,200,50,50" Color="Red" />
-        <BoxView AbsoluteLayout.LayoutBounds="175,225,50,50" Color="Green" />
-        <BoxView AbsoluteLayout.LayoutBounds="200,250,50,50" Color="Blue" />
-        <BoxView AbsoluteLayout.LayoutBounds="225,275,50,50" Color="Gray" />
-        <BoxView AbsoluteLayout.LayoutBounds="250,300,50,50" Color="Aqua" />
-    </AbsoluteLayout>
+        <Style x:Key="DemoBox" TargetType="Label">
+            <Setter Property="BackgroundColor" Value="#512BD4" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="HorizontalTextAlignment" Value="Center" />
+            <Setter Property="VerticalTextAlignment" Value="Center" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="24">
+
+            <!--  ============ INTRODUÇÃO ============  -->
+            <VerticalStackLayout Spacing="6">
+                <Label Style="{StaticResource SectionTitle}" Text="AbsoluteLayout" />
+                <Label Style="{StaticResource SectionDescription}" Text="Você define a posição e o tamanho de cada filho. Os filhos podem ficar um sobre o outro." />
+            </VerticalStackLayout>
+
+            <!--  ============ 1. Posição e tamanho absolutos ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="1. LayoutBounds (valores absolutos)" />
+                <Label Style="{StaticResource SectionDescription}" Text="Formato: x,y,largura,altura. Sem LayoutFlags, todos os valores são em unidades do dispositivo." />
+
+                <AbsoluteLayout BackgroundColor="#EEEEEE" HeightRequest="150">
+                    <Label
+                        AbsoluteLayout.LayoutBounds="10,10,100,50"
+                        Style="{StaticResource DemoBox}"
+                        Text="10,10,100,50" />
+                    <Label
+                        AbsoluteLayout.LayoutBounds="130,60,100,50"
+                        Style="{StaticResource DemoBox}"
+                        Text="130,60,100,50" />
+                </AbsoluteLayout>
+            </VerticalStackLayout>
+
+            <!--  ============ 2. PositionProportional ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="2. PositionProportional" />
+                <Label Style="{StaticResource SectionDescription}" Text="x e y vão de 0 a 1: 0 é esquerda/topo, 1 é direita/base e 0.5 é o centro. O tamanho continua absoluto." />
+
+                <AbsoluteLayout BackgroundColor="#EEEEEE" HeightRequest="200">
+                    <Label
+                        AbsoluteLayout.LayoutBounds="0,0,80,40"
+                        AbsoluteLayout.LayoutFlags="PositionProportional"
+                        Style="{StaticResource DemoBox}"
+                        Text="0,0" />
+                    <Label
+                        AbsoluteLayout.LayoutBounds="1,0,80,40"
+                        AbsoluteLayout.LayoutFlags="PositionProportional"
+                        Style="{StaticResource DemoBox}"
+                        Text="1,0" />
+                    <Label
+                        AbsoluteLayout.LayoutBounds="0.5,0.5,80,40"
+                        AbsoluteLayout.LayoutFlags="PositionProportional"
+                        Style="{StaticResource DemoBox}"
+                        Text="0.5,0.5" />
+                    <Label
+                        AbsoluteLayout.LayoutBounds="0,1,80,40"
+                        AbsoluteLayout.LayoutFlags="PositionProportional"
+                        Style="{StaticResource DemoBox}"
+                        Text="0,1" />
+                    <Label
+                        AbsoluteLayout.LayoutBounds="1,1,80,40"
+                        AbsoluteLayout.LayoutFlags="PositionProportional"
+                        Style="{StaticResource DemoBox}"
+                        Text="1,1" />
+                </AbsoluteLayout>
+            </VerticalStackLayout>
+
+            <!--  ============ 3. All (posição e tamanho proporcionais) ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="3. LayoutFlags = All" />
+                <Label Style="{StaticResource SectionDescription}" Text="Posição e tamanho proporcionais ao container. Bom para cabeçalho, rodapé e áreas que acompanham o tamanho da tela." />
+
+                <AbsoluteLayout BackgroundColor="#EEEEEE" HeightRequest="200">
+                    <Label
+                        AbsoluteLayout.LayoutBounds="0,0,1,0.2"
+                        AbsoluteLayout.LayoutFlags="All"
+                        Style="{StaticResource DemoBox}"
+                        Text="Cabeçalho (0,0,1,0.2)" />
+                    <Label
+                        AbsoluteLayout.LayoutBounds="0.5,0.5,0.5,0.4"
+                        AbsoluteLayout.LayoutFlags="All"
+                        BackgroundColor="#2B7BD4"
+                        HorizontalTextAlignment="Center"
+                        Style="{StaticResource DemoBox}"
+                        Text="Centro (0.5,0.5,0.5,0.4)"
+                        VerticalTextAlignment="Center" />
+                    <Label
+                        AbsoluteLayout.LayoutBounds="0,1,1,0.2"
+                        AbsoluteLayout.LayoutFlags="All"
+                        Style="{StaticResource DemoBox}"
+                        Text="Rodapé (0,1,1,0.2)" />
+                </AbsoluteLayout>
+            </VerticalStackLayout>
+
+            <!--  ============ 4. AutoSize ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="4. AutoSize" />
+                <Label Style="{StaticResource SectionDescription}" Text="Largura e altura AutoSize: o filho usa o tamanho do próprio conteúdo. Com PositionProportional, ele fica centralizado de verdade." />
+
+                <AbsoluteLayout BackgroundColor="#EEEEEE" HeightRequest="100">
+                    <Label
+                        Padding="16,10"
+                        AbsoluteLayout.LayoutBounds="0.5,0.5,AutoSize,AutoSize"
+                        AbsoluteLayout.LayoutFlags="PositionProportional"
+                        Style="{StaticResource DemoBox}"
+                        Text="Centralizado com AutoSize" />
+                </AbsoluteLayout>
+            </VerticalStackLayout>
+
+            <!--  ============ 5. Sobreposição: selo de notificação ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="5. Sobreposição: selo de notificação" />
+                <Label Style="{StaticResource SectionDescription}" Text="Uso clássico: um elemento no canto de outro. O selo fica no canto superior direito (1,0)." />
+
+                <AbsoluteLayout
+                    BackgroundColor="#EEEEEE"
+                    HeightRequest="80"
+                    HorizontalOptions="Start"
+                    WidthRequest="80">
+                    <BoxView
+                        AbsoluteLayout.LayoutBounds="10,10,60,60"
+                        CornerRadius="8"
+                        Color="#512BD4" />
+                    <Border
+                        AbsoluteLayout.LayoutBounds="1,0,24,24"
+                        AbsoluteLayout.LayoutFlags="PositionProportional"
+                        BackgroundColor="Red"
+                        StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12" />
+                        </Border.StrokeShape>
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="12"
+                            HorizontalOptions="Center"
+                            Text="3"
+                            TextColor="White"
+                            VerticalOptions="Center" />
+                    </Border>
+                </AbsoluteLayout>
+            </VerticalStackLayout>
+
+            <!--  ============ 6. Ordem e ZIndex ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="6. Ordem e ZIndex" />
+                <Label Style="{StaticResource SectionDescription}" Text="Por padrão, o último filho do XAML fica por cima. Com ZIndex, você escolhe quem fica na frente." />
+
+                <Label FontAttributes="Italic" Text="Sem ZIndex (azul por cima)" />
+                <AbsoluteLayout BackgroundColor="#EEEEEE" HeightRequest="160">
+                    <BoxView AbsoluteLayout.LayoutBounds="20,20,100,100" Color="Red" />
+                    <BoxView AbsoluteLayout.LayoutBounds="70,40,100,100" Color="Green" />
+                    <BoxView AbsoluteLayout.LayoutBounds="120,60,100,100" Color="Blue" />
+                </AbsoluteLayout>
+
+                <Label FontAttributes="Italic" Text="Com ZIndex=10 no vermelho (vermelho por cima)" />
+                <AbsoluteLayout BackgroundColor="#EEEEEE" HeightRequest="160">
+                    <BoxView
+                        AbsoluteLayout.LayoutBounds="20,20,100,100"
+                        ZIndex="10"
+                        Color="Red" />
+                    <BoxView AbsoluteLayout.LayoutBounds="70,40,100,100" Color="Green" />
+                    <BoxView AbsoluteLayout.LayoutBounds="120,60,100,100" Color="Blue" />
+                </AbsoluteLayout>
+            </VerticalStackLayout>
+
+            <!--  ============ 7. Exemplo real: botão flutuante ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="7. Exemplo real: botão flutuante" />
+                <Label Style="{StaticResource SectionDescription}" Text="Conteúdo ocupando o fundo e um botão fixo no canto inferior direito. Os valores 0.95 e 0.92 deixam uma folga das bordas." />
+
+                <AbsoluteLayout BackgroundColor="#EEEEEE" HeightRequest="220">
+                    <Label
+                        AbsoluteLayout.LayoutBounds="0,0,1,1"
+                        AbsoluteLayout.LayoutFlags="All"
+                        HorizontalTextAlignment="Center"
+                        Text="Conteúdo da tela"
+                        VerticalTextAlignment="Center" />
+                    <Button
+                        AbsoluteLayout.LayoutBounds="0.95,0.92,56,56"
+                        AbsoluteLayout.LayoutFlags="PositionProportional"
+                        BackgroundColor="#512BD4"
+                        CornerRadius="28"
+                        FontSize="24"
+                        Text="+"
+                        TextColor="White" />
+                </AbsoluteLayout>
+            </VerticalStackLayout>
+
+            <!--  ============ QUANDO USAR / NÃO USAR ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="Quando usar" />
+                <Label Text="• Sobrepor elementos (selo, legenda sobre foto)" />
+                <Label Text="• Botão flutuante no canto da tela" />
+                <Label Text="• Posicionar no centro ou em um canto" />
+                <Label Text="• Splash, jogos simples e animações" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="Quando NÃO usar" />
+                <Label Text="• Formulários e telas adaptáveis: use Grid ou StackLayout" />
+                <Label Text="• Textos que mudam de tamanho: podem cortar ou sobrepor" />
+                <Label Text="• Listas: use CollectionView" />
+                <Label Text="• Apenas empilhar: use StackLayout" />
+                <Label Text="• Dividir em linhas e colunas: use Grid" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
