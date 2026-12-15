@@ -3,69 +3,384 @@
     x:Class="AppMAUIGallery.Views.Layouts.FlexLayoutPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    Title="FlexLayoutPage">
+    Title="FlexLayout">
 
-    <VerticalStackLayout>
+    <ContentPage.Resources>
+        <Style x:Key="SectionTitle" TargetType="Label">
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
 
-        <FlexLayout
-            AlignContent="SpaceAround"
-            AlignItems="Start"
-            Direction="Row"
-            Wrap="Wrap">
-            <Label
-                Padding="10"
-                BackgroundColor="MediumAquamarine"
-                FlexLayout.AlignSelf="End"
-                FlexLayout.Basis="20%"
-                FlexLayout.Grow="1"
-                Text="Linha 1" />
-            <Label
-                Padding="10"
-                BackgroundColor="Red"
-                FlexLayout.AlignSelf="Center"
-                Text="Linha 2" />
-            <Label
-                Padding="10"
-                BackgroundColor="Blue"
-                FlexLayout.AlignSelf="Start"
-                Text="Linha 3" />
-            <Label
-                Padding="10"
-                BackgroundColor="White"
-                Text="Linha 4"
-                TextColor="Black" />
+        <Style x:Key="SectionDescription" TargetType="Label">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Opacity" Value="0.8" />
+        </Style>
 
-            <Label
-                Padding="10"
-                BackgroundColor="Green"
-                FlexLayout.Grow="1"
-                Text="Linha 5"
-                TextColor="Black" />
-            <Label
-                Padding="10"
-                BackgroundColor="Yellow"
-                FlexLayout.Grow="1"
-                Text="Linha 6"
-                TextColor="Black" />
-            <Label
-                Padding="10"
-                BackgroundColor="SaddleBrown"
-                FlexLayout.Grow="1"
-                Text="Linha 7"
-                TextColor="Black" />
-            <Label
-                Padding="10"
-                BackgroundColor="LawnGreen"
-                FlexLayout.Grow="1"
-                Text="Linha 8"
-                TextColor="Black" />
-            <Label
-                Padding="10"
-                BackgroundColor="Bisque"
-                FlexLayout.Grow="1"
-                Text="Linha 9"
-                TextColor="Black" />
+        <Style x:Key="DemoArea" TargetType="FlexLayout">
+            <Setter Property="BackgroundColor" Value="#EEEEEE" />
+            <Setter Property="Padding" Value="4" />
+        </Style>
 
-        </FlexLayout>
-    </VerticalStackLayout>
+        <Style x:Key="DemoBox" TargetType="Label">
+            <Setter Property="BackgroundColor" Value="#512BD4" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="Padding" Value="12,8" />
+            <Setter Property="Margin" Value="4" />
+            <Setter Property="HorizontalTextAlignment" Value="Center" />
+            <Setter Property="VerticalTextAlignment" Value="Center" />
+        </Style>
+
+        <Style
+            x:Key="DemoBoxFixed"
+            BasedOn="{StaticResource DemoBox}"
+            TargetType="Label">
+            <Setter Property="WidthRequest" Value="60" />
+        </Style>
+
+        <Style x:Key="Chip" TargetType="Border">
+            <Setter Property="Margin" Value="4" />
+            <Setter Property="Padding" Value="12,6" />
+            <Setter Property="BackgroundColor" Value="#E8E0FF" />
+            <Setter Property="Stroke" Value="#512BD4" />
+            <Setter Property="StrokeThickness" Value="1" />
+            <Setter Property="StrokeShape">
+                <Setter.Value>
+                    <RoundRectangle CornerRadius="16" />
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="24">
+
+            <!--  ============ INTRODUÇÃO ============  -->
+            <VerticalStackLayout Spacing="6">
+                <Label Style="{StaticResource SectionTitle}" Text="FlexLayout" />
+                <Label Style="{StaticResource SectionDescription}" Text="Organiza os filhos em linha ou coluna, com quebra de linha, distribuição de espaço e alinhamento flexível. Padrão: Direction = Row." />
+            </VerticalStackLayout>
+
+            <!--  ============ 1. Direction ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="1. Direction" />
+                <Label Style="{StaticResource SectionDescription}" Text="Define o eixo principal: Row, RowReverse, Column ou ColumnReverse. Em Column, dê HeightRequest ao layout." />
+
+                <Label FontAttributes="Italic" Text="Row (padrão)" />
+                <FlexLayout Direction="Row" Style="{StaticResource DemoArea}">
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="1" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="2" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="3" />
+                </FlexLayout>
+
+                <Label FontAttributes="Italic" Text="RowReverse" />
+                <FlexLayout Direction="RowReverse" Style="{StaticResource DemoArea}">
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="1" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="2" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="3" />
+                </FlexLayout>
+
+                <Label FontAttributes="Italic" Text="Column" />
+                <FlexLayout
+                    Direction="Column"
+                    HeightRequest="160"
+                    Style="{StaticResource DemoArea}">
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="1" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="2" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="3" />
+                </FlexLayout>
+            </VerticalStackLayout>
+
+            <!--  ============ 2. Wrap ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="2. Wrap" />
+                <Label Style="{StaticResource SectionDescription}" Text="NoWrap (padrão): os itens encolhem para caber. Wrap: os itens que não cabem vão para a próxima linha." />
+
+                <Label FontAttributes="Italic" Text="NoWrap" />
+                <FlexLayout
+                    Direction="Row"
+                    Style="{StaticResource DemoArea}"
+                    Wrap="NoWrap">
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="1" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="2" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="3" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="4" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="5" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="6" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="7" />
+                </FlexLayout>
+
+                <Label FontAttributes="Italic" Text="Wrap" />
+                <FlexLayout
+                    Direction="Row"
+                    Style="{StaticResource DemoArea}"
+                    Wrap="Wrap">
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="1" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="2" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="3" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="4" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="5" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="6" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="7" />
+                </FlexLayout>
+            </VerticalStackLayout>
+
+            <!--  ============ 3. JustifyContent ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="3. JustifyContent" />
+                <Label Style="{StaticResource SectionDescription}" Text="Alinha e distribui os filhos no eixo principal." />
+
+                <Label FontAttributes="Italic" Text="Start (padrão)" />
+                <FlexLayout JustifyContent="Start" Style="{StaticResource DemoArea}">
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="A" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="B" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="C" />
+                </FlexLayout>
+
+                <Label FontAttributes="Italic" Text="Center" />
+                <FlexLayout JustifyContent="Center" Style="{StaticResource DemoArea}">
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="A" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="B" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="C" />
+                </FlexLayout>
+
+                <Label FontAttributes="Italic" Text="End" />
+                <FlexLayout JustifyContent="End" Style="{StaticResource DemoArea}">
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="A" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="B" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="C" />
+                </FlexLayout>
+
+                <Label FontAttributes="Italic" Text="SpaceBetween (espaço entre os itens, sem folga nas pontas)" />
+                <FlexLayout JustifyContent="SpaceBetween" Style="{StaticResource DemoArea}">
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="A" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="B" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="C" />
+                </FlexLayout>
+
+                <Label FontAttributes="Italic" Text="SpaceAround (metade do espaço nas pontas)" />
+                <FlexLayout JustifyContent="SpaceAround" Style="{StaticResource DemoArea}">
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="A" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="B" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="C" />
+                </FlexLayout>
+
+                <Label FontAttributes="Italic" Text="SpaceEvenly (espaço igual em todos os vãos)" />
+                <FlexLayout JustifyContent="SpaceEvenly" Style="{StaticResource DemoArea}">
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="A" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="B" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="C" />
+                </FlexLayout>
+            </VerticalStackLayout>
+
+            <!--  ============ 4. AlignItems ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="4. AlignItems" />
+                <Label Style="{StaticResource SectionDescription}" Text="Alinha os filhos no eixo cruzado (em Row, o vertical). Aqui o layout tem altura fixa de 100." />
+
+                <Label FontAttributes="Italic" Text="Stretch (padrão): os itens esticam" />
+                <FlexLayout
+                    AlignItems="Stretch"
+                    HeightRequest="100"
+                    Style="{StaticResource DemoArea}">
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="A" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="B" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="C" />
+                </FlexLayout>
+
+                <Label FontAttributes="Italic" Text="Start" />
+                <FlexLayout
+                    AlignItems="Start"
+                    HeightRequest="100"
+                    Style="{StaticResource DemoArea}">
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="A" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="B" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="C" />
+                </FlexLayout>
+
+                <Label FontAttributes="Italic" Text="Center" />
+                <FlexLayout
+                    AlignItems="Center"
+                    HeightRequest="100"
+                    Style="{StaticResource DemoArea}">
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="A" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="B" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="C" />
+                </FlexLayout>
+
+                <Label FontAttributes="Italic" Text="End" />
+                <FlexLayout
+                    AlignItems="End"
+                    HeightRequest="100"
+                    Style="{StaticResource DemoArea}">
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="A" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="B" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="C" />
+                </FlexLayout>
+            </VerticalStackLayout>
+
+            <!--  ============ 5. Grow ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="5. FlexLayout.Grow" />
+                <Label Style="{StaticResource SectionDescription}" Text="Faz o filho crescer para ocupar o espaço que sobra no eixo principal. Padrão: 0 (não cresce)." />
+
+                <Label FontAttributes="Italic" Text="Um item com Grow = 1" />
+                <FlexLayout Direction="Row" Style="{StaticResource DemoArea}">
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="Fixo" />
+                    <Label
+                        BackgroundColor="#2B7BD4"
+                        FlexLayout.Grow="1"
+                        Style="{StaticResource DemoBox}"
+                        Text="Grow = 1" />
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="Fixo" />
+                </FlexLayout>
+
+                <Label FontAttributes="Italic" Text="Proporção 1 : 2 : 1 (com Basis = 0)" />
+                <FlexLayout Direction="Row" Style="{StaticResource DemoArea}">
+                    <Label
+                        FlexLayout.Basis="0"
+                        FlexLayout.Grow="1"
+                        Style="{StaticResource DemoBox}"
+                        Text="1" />
+                    <Label
+                        BackgroundColor="#2B7BD4"
+                        FlexLayout.Basis="0"
+                        FlexLayout.Grow="2"
+                        Style="{StaticResource DemoBox}"
+                        Text="2" />
+                    <Label
+                        FlexLayout.Basis="0"
+                        FlexLayout.Grow="1"
+                        Style="{StaticResource DemoBox}"
+                        Text="1" />
+                </FlexLayout>
+            </VerticalStackLayout>
+
+            <!--  ============ 6. Basis ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="6. FlexLayout.Basis" />
+                <Label Style="{StaticResource SectionDescription}" Text="Tamanho inicial do filho no eixo principal: Auto, um número ou uma porcentagem do container." />
+
+                <FlexLayout Direction="Row" Style="{StaticResource DemoArea}">
+                    <Label
+                        FlexLayout.Basis="60%"
+                        Style="{StaticResource DemoBox}"
+                        Text="Basis = 60%" />
+                    <Label
+                        BackgroundColor="#2B7BD4"
+                        FlexLayout.Basis="30%"
+                        Style="{StaticResource DemoBox}"
+                        Text="30%" />
+                </FlexLayout>
+            </VerticalStackLayout>
+
+            <!--  ============ 7. AlignSelf ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="7. FlexLayout.AlignSelf" />
+                <Label Style="{StaticResource SectionDescription}" Text="Alinhamento individual no eixo cruzado, sobrepondo o AlignItems do layout." />
+
+                <FlexLayout
+                    AlignItems="Start"
+                    HeightRequest="100"
+                    Style="{StaticResource DemoArea}">
+                    <Label Style="{StaticResource DemoBoxFixed}" Text="Start" />
+                    <Label
+                        BackgroundColor="#2B7BD4"
+                        FlexLayout.AlignSelf="Center"
+                        Style="{StaticResource DemoBoxFixed}"
+                        Text="Center" />
+                    <Label
+                        FlexLayout.AlignSelf="End"
+                        Style="{StaticResource DemoBoxFixed}"
+                        Text="End" />
+                </FlexLayout>
+            </VerticalStackLayout>
+
+            <!--  ============ 8. Order ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="8. FlexLayout.Order" />
+                <Label Style="{StaticResource SectionDescription}" Text="Muda a ordem de exibição sem mudar o XAML. Menor valor aparece primeiro. Padrão: 0." />
+
+                <FlexLayout Direction="Row" Style="{StaticResource DemoArea}">
+                    <Label
+                        FlexLayout.Order="3"
+                        Style="{StaticResource DemoBox}"
+                        Text="A (Order 3)" />
+                    <Label
+                        BackgroundColor="#2B7BD4"
+                        FlexLayout.Order="1"
+                        Style="{StaticResource DemoBox}"
+                        Text="B (Order 1)" />
+                    <Label
+                        FlexLayout.Order="2"
+                        Style="{StaticResource DemoBox}"
+                        Text="C (Order 2)" />
+                </FlexLayout>
+            </VerticalStackLayout>
+
+            <!--  ============ 9. Exemplo real: tags (chips) ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="9. Exemplo real: tags que quebram de linha" />
+                <Label Style="{StaticResource SectionDescription}" Text="Uso típico do FlexLayout: Row + Wrap. Os chips vão para a próxima linha quando não cabem." />
+
+                <FlexLayout Direction="Row" Wrap="Wrap">
+                    <Border Style="{StaticResource Chip}">
+                        <Label Text="C#" />
+                    </Border>
+                    <Border Style="{StaticResource Chip}">
+                        <Label Text="XAML" />
+                    </Border>
+                    <Border Style="{StaticResource Chip}">
+                        <Label Text=".NET MAUI" />
+                    </Border>
+                    <Border Style="{StaticResource Chip}">
+                        <Label Text="Visual Studio" />
+                    </Border>
+                    <Border Style="{StaticResource Chip}">
+                        <Label Text="Hot Reload" />
+                    </Border>
+                    <Border Style="{StaticResource Chip}">
+                        <Label Text="Git" />
+                    </Border>
+                    <Border Style="{StaticResource Chip}">
+                        <Label Text="Android" />
+                    </Border>
+                    <Border Style="{StaticResource Chip}">
+                        <Label Text="Windows" />
+                    </Border>
+                </FlexLayout>
+            </VerticalStackLayout>
+
+            <!--  ============ 10. Exemplo real: barra de busca ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="10. Exemplo real: barra de busca" />
+                <Label Style="{StaticResource SectionDescription}" Text="O campo usa Grow = 1 para ocupar o espaço que sobra e o botão mantém o tamanho dele." />
+
+                <FlexLayout AlignItems="Center" Direction="Row">
+                    <Entry
+                        Margin="0,0,8,0"
+                        FlexLayout.Grow="1"
+                        Placeholder="Buscar..." />
+                    <Button Text="Buscar" />
+                </FlexLayout>
+            </VerticalStackLayout>
+
+            <!--  ============ QUANDO USAR / NÃO USAR ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="Quando usar" />
+                <Label Text="• Itens que precisam quebrar de linha (tags, chips, cards)" />
+                <Label Text="• Um item que ocupa o espaço que sobra (Grow)" />
+                <Label Text="• Distribuir itens com espaço igual (SpaceBetween, SpaceEvenly)" />
+                <Label Text="• Reordenar itens sem mudar o XAML (Order)" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="Quando NÃO usar" />
+                <Label Text="• Pilhas simples: use VerticalStackLayout ou HorizontalStackLayout" />
+                <Label Text="• Linhas e colunas alinhadas: use Grid" />
+                <Label Text="• Listas longas ou dinâmicas: use CollectionView" />
+                <Label Text="• Sobrepor elementos: use Grid ou AbsoluteLayout" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
