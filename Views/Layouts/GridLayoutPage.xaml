@@ -3,56 +3,448 @@
     x:Class="AppMAUIGallery.Views.Layouts.GridLayoutPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    Title="GridLayoutPage">
+    Title="Grid">
 
-    <Grid
-        Margin="20"
-        Padding="10"
-        BackgroundColor="White"
-        ColumnDefinitions="6*, Auto, 2*, 2*"
-        ColumnSpacing="10"
-        RowDefinitions="50, 100, *"
-        RowSpacing="10">
+    <ContentPage.Resources>
+        <Style x:Key="SectionTitle" TargetType="Label">
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
 
-        <BoxView Color="Aquamarine" />
-        <Label
-            HorizontalOptions="Center"
-            Text="Olá mundo"
-            VerticalOptions="Center" />
+        <Style x:Key="SectionDescription" TargetType="Label">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Opacity" Value="0.8" />
+        </Style>
 
-        <BoxView
-            Grid.Row="0"
-            Grid.Column="1"
-            WidthRequest="50"
-            Color="ForestGreen" />
+        <Style x:Key="DemoArea" TargetType="Grid">
+            <Setter Property="BackgroundColor" Value="#EEEEEE" />
+        </Style>
 
-        <BoxView
-            Grid.Row="0"
-            Grid.RowSpan="2"
-            Grid.Column="2"
-            Grid.ColumnSpan="2"
-            Color="Blue" />
+        <Style x:Key="DemoBox" TargetType="Label">
+            <Setter Property="BackgroundColor" Value="#512BD4" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="Padding" Value="12,8" />
+            <Setter Property="HorizontalTextAlignment" Value="Center" />
+            <Setter Property="VerticalTextAlignment" Value="Center" />
+        </Style>
 
-        <Label
-            Grid.RowSpan="2"
-            Grid.Column="2"
-            Grid.ColumnSpan="2"
-            HorizontalOptions="Center"
-            Text="Olá mundo"
-            VerticalOptions="Center" />
+        <Style
+            x:Key="DemoBoxAlt"
+            BasedOn="{StaticResource DemoBox}"
+            TargetType="Label">
+            <Setter Property="BackgroundColor" Value="#2B7BD4" />
+        </Style>
+    </ContentPage.Resources>
 
-        <BoxView Grid.Row="1" Color="Orange" />
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="24">
 
-        <BoxView
-            Grid.Row="1"
-            Grid.Column="1"
-            Color="Red" />
+            <!--  ============ INTRODUÇÃO ============  -->
+            <VerticalStackLayout Spacing="6">
+                <Label Style="{StaticResource SectionTitle}" Text="Grid" />
+                <Label Style="{StaticResource SectionDescription}" Text="Divide a área em linhas e colunas. Cada filho fica em uma célula (ou em várias, com span). É o layout mais usado para montar telas." />
+            </VerticalStackLayout>
 
-        <BoxView
-            Grid.Row="2"
-            Grid.Column="0"
-            Grid.ColumnSpan="4"
-            HeightRequest="10"
-            Color="Black" />
-    </Grid>
+            <!--  ============ 1. Linhas e colunas básicas ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="1. RowDefinitions e ColumnDefinitions" />
+                <Label Style="{StaticResource SectionDescription}" Text="Grid 2x2. Grid.Row e Grid.Column começam em 0. Sem eles, o filho vai para a célula 0,0." />
+
+                <Grid
+                    ColumnDefinitions="*,*"
+                    ColumnSpacing="4"
+                    RowDefinitions="60,60"
+                    RowSpacing="4"
+                    Style="{StaticResource DemoArea}">
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Style="{StaticResource DemoBox}"
+                        Text="Row 0, Col 0" />
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Style="{StaticResource DemoBoxAlt}"
+                        Text="Row 0, Col 1" />
+                    <Label
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Style="{StaticResource DemoBoxAlt}"
+                        Text="Row 1, Col 0" />
+                    <Label
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Style="{StaticResource DemoBox}"
+                        Text="Row 1, Col 1" />
+                </Grid>
+            </VerticalStackLayout>
+
+            <!--  ============ 2. Auto, absoluto e Star ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="2. Auto, absoluto e *" />
+                <Label Style="{StaticResource SectionDescription}" Text="Auto: tamanho do conteúdo. 100: tamanho fixo. *: ocupa o espaço que sobra." />
+
+                <Grid
+                    ColumnDefinitions="Auto,100,*"
+                    ColumnSpacing="4"
+                    RowDefinitions="60"
+                    Style="{StaticResource DemoArea}">
+                    <Label
+                        Grid.Column="0"
+                        Style="{StaticResource DemoBox}"
+                        Text="Auto" />
+                    <Label
+                        Grid.Column="1"
+                        Style="{StaticResource DemoBoxAlt}"
+                        Text="100" />
+                    <Label
+                        Grid.Column="2"
+                        Style="{StaticResource DemoBox}"
+                        Text="*" />
+                </Grid>
+            </VerticalStackLayout>
+
+            <!--  ============ 3. Proporção com Star ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="3. Proporção com *" />
+                <Label Style="{StaticResource SectionDescription}" Text="Colunas *,2*,*: a do meio ocupa o dobro das outras. Linhas funcionam do mesmo jeito." />
+
+                <Grid
+                    ColumnDefinitions="*,2*,*"
+                    ColumnSpacing="4"
+                    RowDefinitions="60"
+                    Style="{StaticResource DemoArea}">
+                    <Label
+                        Grid.Column="0"
+                        Style="{StaticResource DemoBox}"
+                        Text="*" />
+                    <Label
+                        Grid.Column="1"
+                        Style="{StaticResource DemoBoxAlt}"
+                        Text="2*" />
+                    <Label
+                        Grid.Column="2"
+                        Style="{StaticResource DemoBox}"
+                        Text="*" />
+                </Grid>
+            </VerticalStackLayout>
+
+            <!--  ============ 4. RowSpacing e ColumnSpacing ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="4. RowSpacing e ColumnSpacing" />
+                <Label Style="{StaticResource SectionDescription}" Text="Espaço entre linhas e colunas. Padrão: 0." />
+
+                <Label FontAttributes="Italic" Text="Spacing = 0" />
+                <Grid
+                    ColumnDefinitions="*,*"
+                    ColumnSpacing="0"
+                    RowDefinitions="50,50"
+                    RowSpacing="0"
+                    Style="{StaticResource DemoArea}">
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Style="{StaticResource DemoBox}"
+                        Text="A" />
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Style="{StaticResource DemoBoxAlt}"
+                        Text="B" />
+                    <Label
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Style="{StaticResource DemoBoxAlt}"
+                        Text="C" />
+                    <Label
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Style="{StaticResource DemoBox}"
+                        Text="D" />
+                </Grid>
+
+                <Label FontAttributes="Italic" Text="Spacing = 12" />
+                <Grid
+                    ColumnDefinitions="*,*"
+                    ColumnSpacing="12"
+                    RowDefinitions="50,50"
+                    RowSpacing="12"
+                    Style="{StaticResource DemoArea}">
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Style="{StaticResource DemoBox}"
+                        Text="A" />
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Style="{StaticResource DemoBoxAlt}"
+                        Text="B" />
+                    <Label
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Style="{StaticResource DemoBoxAlt}"
+                        Text="C" />
+                    <Label
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Style="{StaticResource DemoBox}"
+                        Text="D" />
+                </Grid>
+            </VerticalStackLayout>
+
+            <!--  ============ 5. RowSpan e ColumnSpan ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="5. RowSpan e ColumnSpan" />
+                <Label Style="{StaticResource SectionDescription}" Text="Faz o filho ocupar várias linhas ou colunas." />
+
+                <Grid
+                    ColumnDefinitions="*,*,*"
+                    ColumnSpacing="4"
+                    RowDefinitions="50,50,50"
+                    RowSpacing="4"
+                    Style="{StaticResource DemoArea}">
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="3"
+                        Style="{StaticResource DemoBox}"
+                        Text="ColumnSpan = 3" />
+                    <Label
+                        Grid.Row="1"
+                        Grid.RowSpan="2"
+                        Grid.Column="0"
+                        Style="{StaticResource DemoBoxAlt}"
+                        Text="RowSpan = 2" />
+                    <Label
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Style="{StaticResource DemoBox}"
+                        Text="B" />
+                    <Label
+                        Grid.Row="1"
+                        Grid.Column="2"
+                        Style="{StaticResource DemoBox}"
+                        Text="C" />
+                    <Label
+                        Grid.Row="2"
+                        Grid.Column="1"
+                        Grid.ColumnSpan="2"
+                        Style="{StaticResource DemoBoxAlt}"
+                        Text="ColumnSpan = 2" />
+                </Grid>
+            </VerticalStackLayout>
+
+            <!--  ============ 6. Alinhamento dentro da célula ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="6. HorizontalOptions e VerticalOptions" />
+                <Label Style="{StaticResource SectionDescription}" Text="Por padrão, o filho preenche a célula (Fill). Com Start, Center ou End, ele usa só o tamanho do conteúdo e se alinha dentro da célula." />
+
+                <Grid
+                    ColumnDefinitions="*,*,*,*"
+                    ColumnSpacing="4"
+                    RowDefinitions="100"
+                    Style="{StaticResource DemoArea}">
+                    <Label
+                        Grid.Column="0"
+                        Style="{StaticResource DemoBox}"
+                        Text="Fill" />
+                    <Label
+                        Grid.Column="1"
+                        HorizontalOptions="Start"
+                        Style="{StaticResource DemoBoxAlt}"
+                        Text="Start"
+                        VerticalOptions="Start" />
+                    <Label
+                        Grid.Column="2"
+                        HorizontalOptions="Center"
+                        Style="{StaticResource DemoBox}"
+                        Text="Center"
+                        VerticalOptions="Center" />
+                    <Label
+                        Grid.Column="3"
+                        HorizontalOptions="End"
+                        Style="{StaticResource DemoBoxAlt}"
+                        Text="End"
+                        VerticalOptions="End" />
+                </Grid>
+            </VerticalStackLayout>
+
+            <!--  ============ 7. Sobreposição na mesma célula ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="7. Sobreposição" />
+                <Label Style="{StaticResource SectionDescription}" Text="Filhos na mesma célula ficam um sobre o outro. O último do XAML fica por cima." />
+
+                <Grid HeightRequest="100">
+                    <BoxView Color="#512BD4" />
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        HorizontalOptions="Center"
+                        Text="Texto sobre o fundo"
+                        TextColor="White"
+                        VerticalOptions="Center" />
+                </Grid>
+            </VerticalStackLayout>
+
+            <!--  ============ 8. Exemplo real: estrutura de tela ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="8. Exemplo real: cabeçalho, conteúdo e rodapé" />
+                <Label Style="{StaticResource SectionDescription}" Text="Auto, *, Auto: cabeçalho e rodapé do tamanho do conteúdo, e o meio ocupa o que sobra. Aqui o Grid tem HeightRequest; na página inteira não precisa." />
+
+                <Grid
+                    HeightRequest="260"
+                    RowDefinitions="Auto,*,Auto"
+                    RowSpacing="4"
+                    Style="{StaticResource DemoArea}">
+                    <Label
+                        Grid.Row="0"
+                        Style="{StaticResource DemoBox}"
+                        Text="Cabeçalho (Auto)" />
+                    <Label
+                        Grid.Row="1"
+                        BackgroundColor="White"
+                        HorizontalTextAlignment="Center"
+                        Text="Conteúdo (*)"
+                        VerticalTextAlignment="Center" />
+                    <Label
+                        Grid.Row="2"
+                        Style="{StaticResource DemoBox}"
+                        Text="Rodapé (Auto)" />
+                </Grid>
+            </VerticalStackLayout>
+
+            <!--  ============ 9. Exemplo real: formulário ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="9. Exemplo real: formulário" />
+                <Label Style="{StaticResource SectionDescription}" Text="Coluna Auto para os rótulos e coluna * para os campos: tudo alinhado." />
+
+                <Grid
+                    ColumnDefinitions="Auto,*"
+                    ColumnSpacing="10"
+                    RowDefinitions="Auto,Auto,Auto"
+                    RowSpacing="10">
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Text="Nome:"
+                        VerticalOptions="Center" />
+                    <Entry
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Placeholder="Digite o nome" />
+
+                    <Label
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Text="E-mail:"
+                        VerticalOptions="Center" />
+                    <Entry
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Keyboard="Email"
+                        Placeholder="Digite o e-mail" />
+
+                    <Button
+                        Grid.Row="2"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="2"
+                        Text="Salvar" />
+                </Grid>
+            </VerticalStackLayout>
+
+            <!--  ============ 10. Exemplo real: calculadora ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="10. Exemplo real: teclado de calculadora" />
+                <Label Style="{StaticResource SectionDescription}" Text="Quatro colunas iguais, visor com ColumnSpan = 4 e o botão 0 com ColumnSpan = 2." />
+
+                <Grid
+                    ColumnDefinitions="*,*,*,*"
+                    ColumnSpacing="4"
+                    RowDefinitions="Auto,Auto,Auto,Auto"
+                    RowSpacing="4">
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="4"
+                        Padding="12"
+                        BackgroundColor="#222222"
+                        FontSize="28"
+                        HorizontalTextAlignment="End"
+                        Text="0"
+                        TextColor="White" />
+
+                    <Button
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Text="7" />
+                    <Button
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Text="8" />
+                    <Button
+                        Grid.Row="1"
+                        Grid.Column="2"
+                        Text="9" />
+                    <Button
+                        Grid.Row="1"
+                        Grid.Column="3"
+                        BackgroundColor="#2B7BD4"
+                        Text="÷" />
+
+                    <Button
+                        Grid.Row="2"
+                        Grid.Column="0"
+                        Text="4" />
+                    <Button
+                        Grid.Row="2"
+                        Grid.Column="1"
+                        Text="5" />
+                    <Button
+                        Grid.Row="2"
+                        Grid.Column="2"
+                        Text="6" />
+                    <Button
+                        Grid.Row="2"
+                        Grid.Column="3"
+                        BackgroundColor="#2B7BD4"
+                        Text="×" />
+
+                    <Button
+                        Grid.Row="3"
+                        Grid.Column="0"
+                        Grid.ColumnSpan="2"
+                        Text="0" />
+                    <Button
+                        Grid.Row="3"
+                        Grid.Column="2"
+                        Text="." />
+                    <Button
+                        Grid.Row="3"
+                        Grid.Column="3"
+                        BackgroundColor="#2B7BD4"
+                        Text="=" />
+                </Grid>
+            </VerticalStackLayout>
+
+            <!--  ============ QUANDO USAR / NÃO USAR ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="Quando usar" />
+                <Label Text="• Estrutura principal da tela" />
+                <Label Text="• Formulários com rótulo e campo alinhados" />
+                <Label Text="• Dividir o espaço em proporções ou ocupar o que sobra" />
+                <Label Text="• Substituir vários StackLayouts aninhados" />
+                <Label Text="• Sobrepor elementos na mesma célula" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="Quando NÃO usar" />
+                <Label Text="• Pilhas simples: use VerticalStackLayout ou HorizontalStackLayout" />
+                <Label Text="• Itens que quebram de linha: use FlexLayout" />
+                <Label Text="• Listas longas ou dinâmicas: use CollectionView" />
+                <Label Text="• Posição por coordenadas livres: use AbsoluteLayout" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
