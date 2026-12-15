@@ -5,17 +5,242 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     Title="StackLayout">
 
-    <StackLayout Orientation="Vertical" Spacing="10" Padding="20">
-        <Label Text="Ola mundo" />
+    <ContentPage.Resources>
+        <Style x:Key="SectionTitle" TargetType="Label">
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
 
-        <StackLayout Orientation="Horizontal" Spacing="10">
-            <Button Text="Ola mundo" />
-            <Button Text="Ola mundo" />
-        </StackLayout>
+        <Style x:Key="SectionDescription" TargetType="Label">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Opacity" Value="0.8" />
+        </Style>
 
-        <Button
-            HeightRequest="100"
-            Text="Ola mundo"
-            WidthRequest="200" />
-    </StackLayout>
+        <Style x:Key="DemoBox" TargetType="Label">
+            <Setter Property="BackgroundColor" Value="#512BD4" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="Padding" Value="12,8" />
+            <Setter Property="HorizontalTextAlignment" Value="Center" />
+            <Setter Property="VerticalTextAlignment" Value="Center" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="24">
+
+            <!--  ============ INTRODUÇÃO ============  -->
+            <VerticalStackLayout Spacing="6">
+                <Label Style="{StaticResource SectionTitle}" Text="StackLayout" />
+                <Label Style="{StaticResource SectionDescription}" Text="Organiza os filhos em fila, em uma única direção (vertical ou horizontal)." />
+            </VerticalStackLayout>
+
+            <!--  ============ 1. VerticalStackLayout ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="1. VerticalStackLayout" />
+                <Label Style="{StaticResource SectionDescription}" Text="Empilha de cima para baixo. Cada filho ocupa só a altura necessária." />
+
+                <Border
+                    Padding="10"
+                    Stroke="Gray"
+                    StrokeThickness="1">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="8" />
+                    </Border.StrokeShape>
+
+                    <VerticalStackLayout Spacing="10">
+                        <Label Style="{StaticResource DemoBox}" Text="Item 1" />
+                        <Label Style="{StaticResource DemoBox}" Text="Item 2" />
+                        <Label Style="{StaticResource DemoBox}" Text="Item 3" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <!--  ============ 2. HorizontalStackLayout ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="2. HorizontalStackLayout" />
+                <Label Style="{StaticResource SectionDescription}" Text="Empilha da esquerda para a direita. Cada filho ocupa só a largura necessária." />
+
+                <Border
+                    Padding="10"
+                    Stroke="Gray"
+                    StrokeThickness="1">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="8" />
+                    </Border.StrokeShape>
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Style="{StaticResource DemoBox}" Text="A" />
+                        <Label Style="{StaticResource DemoBox}" Text="B" />
+                        <Label Style="{StaticResource DemoBox}" Text="C" />
+                    </HorizontalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <!--  ============ 3. StackLayout com Orientation ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="3. StackLayout (Orientation)" />
+                <Label Style="{StaticResource SectionDescription}" Text="O original. A direção é definida pela propriedade Orientation (Vertical ou Horizontal)." />
+
+                <Border
+                    Padding="10"
+                    Stroke="Gray"
+                    StrokeThickness="1">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="8" />
+                    </Border.StrokeShape>
+
+                    <VerticalStackLayout Spacing="12">
+                        <Label FontAttributes="Italic" Text="Orientation = Vertical (padrão)" />
+                        <StackLayout Orientation="Vertical" Spacing="6">
+                            <Label Style="{StaticResource DemoBox}" Text="Item 1" />
+                            <Label Style="{StaticResource DemoBox}" Text="Item 2" />
+                        </StackLayout>
+
+                        <Label FontAttributes="Italic" Text="Orientation = Horizontal" />
+                        <StackLayout Orientation="Horizontal" Spacing="6">
+                            <Label Style="{StaticResource DemoBox}" Text="Item 1" />
+                            <Label Style="{StaticResource DemoBox}" Text="Item 2" />
+                        </StackLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <!--  ============ 4. Spacing ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="4. Spacing" />
+                <Label Style="{StaticResource SectionDescription}" Text="Espaço entre os filhos. Padrão: 0." />
+
+                <Border
+                    Padding="10"
+                    Stroke="Gray"
+                    StrokeThickness="1">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="8" />
+                    </Border.StrokeShape>
+
+                    <VerticalStackLayout Spacing="12">
+                        <Label FontAttributes="Italic" Text="Spacing = 0" />
+                        <VerticalStackLayout Spacing="0">
+                            <Label Style="{StaticResource DemoBox}" Text="Item 1" />
+                            <Label Style="{StaticResource DemoBox}" Text="Item 2" />
+                        </VerticalStackLayout>
+
+                        <Label FontAttributes="Italic" Text="Spacing = 20" />
+                        <VerticalStackLayout Spacing="20">
+                            <Label Style="{StaticResource DemoBox}" Text="Item 1" />
+                            <Label Style="{StaticResource DemoBox}" Text="Item 2" />
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <!--  ============ 5. Padding x Margin ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="5. Padding x Margin" />
+                <Label Style="{StaticResource SectionDescription}" Text="Padding: espaço interno do layout. Margin: espaço externo ao redor do elemento." />
+
+                <Border
+                    Padding="10"
+                    Stroke="Gray"
+                    StrokeThickness="1">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="8" />
+                    </Border.StrokeShape>
+
+                    <VerticalStackLayout Spacing="12">
+                        <Label FontAttributes="Italic" Text="Padding = 30 (no layout)" />
+                        <VerticalStackLayout Padding="30" BackgroundColor="LightGray">
+                            <Label Style="{StaticResource DemoBox}" Text="Filho" />
+                        </VerticalStackLayout>
+
+                        <Label FontAttributes="Italic" Text="Margin = 30 (no filho)" />
+                        <VerticalStackLayout BackgroundColor="LightGray">
+                            <Label
+                                Margin="30"
+                                Style="{StaticResource DemoBox}"
+                                Text="Filho" />
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <!--  ============ 6. HorizontalOptions / VerticalOptions ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="6. HorizontalOptions" />
+                <Label Style="{StaticResource SectionDescription}" Text="Alinhamento do filho no eixo contrário à pilha: Start, Center, End ou Fill (padrão)." />
+
+                <Border
+                    Padding="10"
+                    Stroke="Gray"
+                    StrokeThickness="1">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="8" />
+                    </Border.StrokeShape>
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label
+                            HorizontalOptions="Start"
+                            Style="{StaticResource DemoBox}"
+                            Text="Start" />
+                        <Label
+                            HorizontalOptions="Center"
+                            Style="{StaticResource DemoBox}"
+                            Text="Center" />
+                        <Label
+                            HorizontalOptions="End"
+                            Style="{StaticResource DemoBox}"
+                            Text="End" />
+                        <Label
+                            HorizontalOptions="Fill"
+                            Style="{StaticResource DemoBox}"
+                            Text="Fill" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <!--  ============ 7. Exemplo real: formulário ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="7. Exemplo real: formulário" />
+                <Label Style="{StaticResource SectionDescription}" Text="Uso típico do StackLayout: campos empilhados e botões lado a lado." />
+
+                <Border
+                    Padding="16"
+                    Stroke="Gray"
+                    StrokeThickness="1">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="8" />
+                    </Border.StrokeShape>
+
+                    <VerticalStackLayout Spacing="10">
+                        <Entry Placeholder="Nome" />
+                        <Entry Keyboard="Email" Placeholder="E-mail" />
+
+                        <HorizontalStackLayout HorizontalOptions="End" Spacing="10">
+                            <Button Text="Cancelar" />
+                            <Button Text="Salvar" />
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <!--  ============ QUANDO USAR / NÃO USAR ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="Quando usar" />
+                <Label Text="• Formulários simples" />
+                <Label Text="• Grupos pequenos de elementos alinhados" />
+                <Label Text="• Linhas ou colunas dentro de outro layout" />
+                <Label Text="• Itens com o tamanho do próprio conteúdo" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="Quando NÃO usar" />
+                <Label Text="• Dividir espaço ou ocupar o que sobra: use Grid" />
+                <Label Text="• Listas longas ou dinâmicas: use CollectionView" />
+                <Label Text="• Itens que quebram de linha: use FlexLayout" />
+                <Label Text="• Sobrepor elementos: use Grid ou AbsoluteLayout" />
+                <Label Text="• Muitos StackLayouts aninhados: use Grid" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
