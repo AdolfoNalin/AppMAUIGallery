@@ -1,22 +1,503 @@
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
     x:Class="AppMAUIGallery.Views.Components.Mains.ImageButtonPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    Title="ImageButtonPage">
-    <Grid Margin="25" RowDefinitions="Auto, *, Auto">
-        <Label
-            Grid.Row="0"
-            FontSize="30"
-            HorizontalOptions="Center"
-            Text="Clique-me" />
+    Title="ImageButton">
 
-        <ImageButton
-            x:Name="imgPower"
-            Grid.Row="2"
-            Aspect="AspectFit"
-            BackgroundColor="Transparent"
-            Clicked="Image_Clicked"
-            HorizontalOptions="Center"
-            Source="poweroff.png" />
-    </Grid>
+    <ContentPage.Resources>
+        <Style x:Key="SectionTitle" TargetType="Label">
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
+
+        <Style x:Key="SectionDescription" TargetType="Label">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Opacity" Value="0.8" />
+        </Style>
+
+        <Style x:Key="PressImageButton" TargetType="ImageButton">
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal">
+                            <VisualState.Setters>
+                                <Setter Property="Scale" Value="1" />
+                                <Setter Property="Opacity" Value="1" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Pressed">
+                            <VisualState.Setters>
+                                <Setter Property="Scale" Value="0.85" />
+                                <Setter Property="Opacity" Value="0.6" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="24">
+
+            <!--  ============ INTRODUÇÃO ============  -->
+            <VerticalStackLayout Spacing="6">
+                <Label Style="{StaticResource SectionTitle}" Text="ImageButton" />
+                <Label Style="{StaticResource SectionDescription}" Text="Botão cuja aparência é uma imagem. Funciona como o Button (Clicked, Command), mas não tem texto." />
+            </VerticalStackLayout>
+
+            <!--  ============ 1. Source ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="1. Source" />
+                <Label Style="{StaticResource SectionDescription}" Text="A imagem do botão. Pode ser um arquivo de Resources/Images ou um ícone de fonte (FontImageSource). A imagem dotnet_bot.png existe no template padrão; troque pela sua se necessário." />
+
+                <HorizontalStackLayout Spacing="20">
+                    <ImageButton
+                        BackgroundColor="#EEEEEE"
+                        HeightRequest="60"
+                        Source="dotnet_bot.png"
+                        WidthRequest="60" />
+
+                    <ImageButton
+                        BackgroundColor="#EEEEEE"
+                        HeightRequest="60"
+                        WidthRequest="60">
+                        <ImageButton.Source>
+                            <FontImageSource
+                                Glyph="★"
+                                Size="32"
+                                Color="#512BD4" />
+                        </ImageButton.Source>
+                    </ImageButton>
+
+                    <ImageButton
+                        BackgroundColor="#EEEEEE"
+                        HeightRequest="60"
+                        WidthRequest="60">
+                        <ImageButton.Source>
+                            <FontImageSource
+                                Glyph="♥"
+                                Size="32"
+                                Color="Red" />
+                        </ImageButton.Source>
+                    </ImageButton>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+            <!--  ============ 2. WidthRequest e HeightRequest ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="2. WidthRequest e HeightRequest" />
+                <Label Style="{StaticResource SectionDescription}" Text="Sempre defina o tamanho. Sem isso, o botão pode assumir o tamanho original da imagem." />
+
+                <HorizontalStackLayout Spacing="16">
+                    <ImageButton
+                        BackgroundColor="#EEEEEE"
+                        HeightRequest="40"
+                        Source="dotnet_bot.png"
+                        WidthRequest="40" />
+                    <ImageButton
+                        BackgroundColor="#EEEEEE"
+                        HeightRequest="70"
+                        Source="dotnet_bot.png"
+                        WidthRequest="70" />
+                    <ImageButton
+                        BackgroundColor="#EEEEEE"
+                        HeightRequest="100"
+                        Source="dotnet_bot.png"
+                        WidthRequest="100" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+            <!--  ============ 3. Aspect ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="3. Aspect" />
+                <Label Style="{StaticResource SectionDescription}" Text="Como a imagem se ajusta ao botão. Aqui o botão é largo (80x50) para mostrar a diferença." />
+
+                <Grid
+                    ColumnDefinitions="*,*,*,*"
+                    ColumnSpacing="6"
+                    RowDefinitions="Auto,Auto"
+                    RowSpacing="4">
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        FontSize="11"
+                        Text="AspectFit" />
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        FontSize="11"
+                        Text="AspectFill" />
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="2"
+                        FontSize="11"
+                        Text="Fill" />
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="3"
+                        FontSize="11"
+                        Text="Center" />
+
+                    <ImageButton
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Aspect="AspectFit"
+                        BackgroundColor="#EEEEEE"
+                        HeightRequest="50"
+                        Source="dotnet_bot.png" />
+                    <ImageButton
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Aspect="AspectFill"
+                        BackgroundColor="#EEEEEE"
+                        HeightRequest="50"
+                        Source="dotnet_bot.png" />
+                    <ImageButton
+                        Grid.Row="1"
+                        Grid.Column="2"
+                        Aspect="Fill"
+                        BackgroundColor="#EEEEEE"
+                        HeightRequest="50"
+                        Source="dotnet_bot.png" />
+                    <ImageButton
+                        Grid.Row="1"
+                        Grid.Column="3"
+                        Aspect="Center"
+                        BackgroundColor="#EEEEEE"
+                        HeightRequest="50"
+                        Source="dotnet_bot.png" />
+                </Grid>
+            </VerticalStackLayout>
+
+            <!--  ============ 4. Borda e cantos ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="4. BorderColor, BorderWidth e CornerRadius" />
+                <Label Style="{StaticResource SectionDescription}" Text="A borda só aparece com BorderColor e BorderWidth maior que 0. Para círculo: tamanho igual e CornerRadius = metade." />
+
+                <HorizontalStackLayout Spacing="20">
+                    <ImageButton
+                        BackgroundColor="#EEEEEE"
+                        BorderColor="#512BD4"
+                        BorderWidth="2"
+                        CornerRadius="0"
+                        HeightRequest="80"
+                        Source="dotnet_bot.png"
+                        WidthRequest="80" />
+                    <ImageButton
+                        BackgroundColor="#EEEEEE"
+                        BorderColor="#512BD4"
+                        BorderWidth="2"
+                        CornerRadius="16"
+                        HeightRequest="80"
+                        Source="dotnet_bot.png"
+                        WidthRequest="80" />
+                    <ImageButton
+                        Aspect="AspectFill"
+                        BackgroundColor="#EEEEEE"
+                        BorderColor="#512BD4"
+                        BorderWidth="3"
+                        CornerRadius="40"
+                        HeightRequest="80"
+                        Source="dotnet_bot.png"
+                        WidthRequest="80" />
+                </HorizontalStackLayout>
+
+                <Label FontAttributes="Italic" Text="CornerRadius: 0  |  16  |  40 (círculo)" />
+            </VerticalStackLayout>
+
+            <!--  ============ 5. Padding ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="5. Padding" />
+                <Label Style="{StaticResource SectionDescription}" Text="Espaço entre a imagem e a borda do botão. Útil quando o ícone fica grudado." />
+
+                <HorizontalStackLayout Spacing="20">
+                    <ImageButton
+                        Padding="0"
+                        BackgroundColor="#512BD4"
+                        CornerRadius="12"
+                        HeightRequest="60"
+                        WidthRequest="60">
+                        <ImageButton.Source>
+                            <FontImageSource
+                                Glyph="✓"
+                                Size="60"
+                                Color="White" />
+                        </ImageButton.Source>
+                    </ImageButton>
+
+                    <ImageButton
+                        Padding="14"
+                        BackgroundColor="#512BD4"
+                        CornerRadius="12"
+                        HeightRequest="60"
+                        WidthRequest="60">
+                        <ImageButton.Source>
+                            <FontImageSource
+                                Glyph="✓"
+                                Size="60"
+                                Color="White" />
+                        </ImageButton.Source>
+                    </ImageButton>
+                </HorizontalStackLayout>
+
+                <Label FontAttributes="Italic" Text="Padding = 0  |  Padding = 14" />
+            </VerticalStackLayout>
+
+            <!--  ============ 6. Clicked, Pressed e Released ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="6. Clicked, Pressed e Released" />
+                <Label Style="{StaticResource SectionDescription}" Text="Pressed: ao apertar. Released: ao soltar. Clicked: ao completar o clique." />
+
+                <ImageButton
+                    BackgroundColor="#EEEEEE"
+                    Clicked="OnContarClicked"
+                    CornerRadius="12"
+                    HeightRequest="60"
+                    HorizontalOptions="Start"
+                    Pressed="OnPressed"
+                    Released="OnReleased"
+                    WidthRequest="60">
+                    <ImageButton.Source>
+                        <FontImageSource
+                            Glyph="+"
+                            Size="40"
+                            Color="#512BD4" />
+                    </ImageButton.Source>
+                </ImageButton>
+
+                <Label
+                    x:Name="lblContador"
+                    FontAttributes="Bold"
+                    Text="Cliques: 0" />
+                <Label
+                    x:Name="lblEstado"
+                    FontAttributes="Italic"
+                    Text="Estado: aguardando" />
+            </VerticalStackLayout>
+
+            <!--  ============ 7. Command e CommandParameter ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="7. Command e CommandParameter" />
+                <Label Style="{StaticResource SectionDescription}" Text="Forma usada no MVVM. O CommandParameter vai como argumento do comando." />
+
+                <HorizontalStackLayout Spacing="16">
+                    <ImageButton
+                        BackgroundColor="#EEEEEE"
+                        Command="{Binding CurtirCommand}"
+                        CommandParameter="Foto 1"
+                        CornerRadius="12"
+                        HeightRequest="56"
+                        WidthRequest="56">
+                        <ImageButton.Source>
+                            <FontImageSource
+                                Glyph="♥"
+                                Size="30"
+                                Color="Red" />
+                        </ImageButton.Source>
+                    </ImageButton>
+
+                    <ImageButton
+                        BackgroundColor="#EEEEEE"
+                        Command="{Binding CurtirCommand}"
+                        CommandParameter="Foto 2"
+                        CornerRadius="12"
+                        HeightRequest="56"
+                        WidthRequest="56">
+                        <ImageButton.Source>
+                            <FontImageSource
+                                Glyph="♥"
+                                Size="30"
+                                Color="Red" />
+                        </ImageButton.Source>
+                    </ImageButton>
+                </HorizontalStackLayout>
+
+                <Label
+                    x:Name="lblComando"
+                    FontAttributes="Italic"
+                    Text="Nenhum comando executado" />
+            </VerticalStackLayout>
+
+            <!--  ============ 8. IsEnabled ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="8. IsEnabled" />
+                <Label Style="{StaticResource SectionDescription}" Text="Com IsEnabled = False, o botão não responde. Opacity ajuda a indicar visualmente." />
+
+                <HorizontalStackLayout Spacing="16">
+                    <ImageButton
+                        BackgroundColor="#EEEEEE"
+                        HeightRequest="56"
+                        IsEnabled="True"
+                        WidthRequest="56">
+                        <ImageButton.Source>
+                            <FontImageSource
+                                Glyph="★"
+                                Size="30"
+                                Color="#512BD4" />
+                        </ImageButton.Source>
+                    </ImageButton>
+
+                    <ImageButton
+                        BackgroundColor="#EEEEEE"
+                        HeightRequest="56"
+                        IsEnabled="False"
+                        Opacity="0.4"
+                        WidthRequest="56">
+                        <ImageButton.Source>
+                            <FontImageSource
+                                Glyph="★"
+                                Size="30"
+                                Color="#512BD4" />
+                        </ImageButton.Source>
+                    </ImageButton>
+                </HorizontalStackLayout>
+
+                <Label FontAttributes="Italic" Text="Habilitado  |  Desabilitado" />
+            </VerticalStackLayout>
+
+            <!--  ============ 9. Acessibilidade ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="9. Acessibilidade" />
+                <Label Style="{StaticResource SectionDescription}" Text="Como o ImageButton não tem texto, use SemanticProperties.Description para que leitores de tela anunciem o que ele faz." />
+
+                <ImageButton
+                    BackgroundColor="#EEEEEE"
+                    CornerRadius="12"
+                    HeightRequest="56"
+                    HorizontalOptions="Start"
+                    SemanticProperties.Description="Adicionar aos favoritos"
+                    SemanticProperties.Hint="Toque duas vezes para favoritar"
+                    WidthRequest="56">
+                    <ImageButton.Source>
+                        <FontImageSource
+                            Glyph="★"
+                            Size="30"
+                            Color="#512BD4" />
+                    </ImageButton.Source>
+                </ImageButton>
+            </VerticalStackLayout>
+
+            <!--  ============ 10. Estados visuais ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="10. Estados visuais (VisualStateManager)" />
+                <Label Style="{StaticResource SectionDescription}" Text="O estilo PressImageButton (em Resources) diminui e escurece o botão enquanto ele é pressionado." />
+
+                <ImageButton
+                    Padding="14"
+                    BackgroundColor="#512BD4"
+                    CornerRadius="28"
+                    HeightRequest="56"
+                    HorizontalOptions="Start"
+                    Style="{StaticResource PressImageButton}"
+                    WidthRequest="56">
+                    <ImageButton.Source>
+                        <FontImageSource
+                            Glyph="+"
+                            Size="40"
+                            Color="White" />
+                    </ImageButton.Source>
+                </ImageButton>
+            </VerticalStackLayout>
+
+            <!--  ============ 11. Exemplo real: barra de ações ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="11. Exemplo real: barra de ações" />
+                <Label Style="{StaticResource SectionDescription}" Text="Ícones lado a lado. O botão de favorito troca o ícone (estrela cheia ou vazia) ao clicar." />
+
+                <HorizontalStackLayout Spacing="16">
+                    <ImageButton
+                        BackgroundColor="Transparent"
+                        HeightRequest="48"
+                        SemanticProperties.Description="Curtir"
+                        WidthRequest="48">
+                        <ImageButton.Source>
+                            <FontImageSource
+                                Glyph="♥"
+                                Size="30"
+                                Color="Red" />
+                        </ImageButton.Source>
+                    </ImageButton>
+
+                    <ImageButton
+                        x:Name="btnFavorito"
+                        BackgroundColor="Transparent"
+                        Clicked="OnFavoritoClicked"
+                        HeightRequest="48"
+                        SemanticProperties.Description="Favoritar"
+                        WidthRequest="48">
+                        <ImageButton.Source>
+                            <FontImageSource
+                                Glyph="☆"
+                                Size="30"
+                                Color="#512BD4" />
+                        </ImageButton.Source>
+                    </ImageButton>
+
+                    <ImageButton
+                        BackgroundColor="Transparent"
+                        HeightRequest="48"
+                        SemanticProperties.Description="Fechar"
+                        WidthRequest="48">
+                        <ImageButton.Source>
+                            <FontImageSource
+                                Glyph="✕"
+                                Size="26"
+                                Color="Gray" />
+                        </ImageButton.Source>
+                    </ImageButton>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+            <!--  ============ 12. Exemplo real: botão flutuante ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="12. Exemplo real: botão flutuante (FAB)" />
+                <Label Style="{StaticResource SectionDescription}" Text="ImageButton circular sobre o conteúdo, em um Grid, no canto inferior direito." />
+
+                <Grid BackgroundColor="#EEEEEE" HeightRequest="200">
+                    <Label
+                        HorizontalOptions="Center"
+                        Text="Conteúdo da tela"
+                        VerticalOptions="Center" />
+                    <ImageButton
+                        Margin="16"
+                        Padding="14"
+                        BackgroundColor="#512BD4"
+                        CornerRadius="28"
+                        HeightRequest="56"
+                        HorizontalOptions="End"
+                        SemanticProperties.Description="Adicionar item"
+                        VerticalOptions="End"
+                        WidthRequest="56">
+                        <ImageButton.Source>
+                            <FontImageSource
+                                Glyph="+"
+                                Size="40"
+                                Color="White" />
+                        </ImageButton.Source>
+                    </ImageButton>
+                </Grid>
+            </VerticalStackLayout>
+
+            <!--  ============ QUANDO USAR / NÃO USAR ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="Quando usar" />
+                <Label Text="• Ações representadas por um ícone universal" />
+                <Label Text="• Barras de ações compactas" />
+                <Label Text="• Botões circulares ou flutuantes" />
+                <Label Text="• Quando o espaço é pequeno e o texto não cabe" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="Quando NÃO usar" />
+                <Label Text="• Imagem com texto: use Button com ImageSource" />
+                <Label Text="• Imagem só para exibir: use Image" />
+                <Label Text="• Card ou item inteiro clicável: use TapGestureRecognizer" />
+                <Label Text="• Ícones de navegação: use ToolbarItem ou TabBar/Shell" />
+                <Label Text="• Liga/desliga: use Switch" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

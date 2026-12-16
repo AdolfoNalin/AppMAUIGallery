@@ -3,18 +3,318 @@
     x:Class="AppMAUIGallery.Views.Components.Mains.BoxViewPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    Title="BoxViewPage">
-    <VerticalStackLayout Padding="10" Spacing="10">
-        <BoxView
-            CornerRadius="25"
-            HeightRequest="50"
-            WidthRequest="50"
-            Color="Blue" />
-        <BoxView
-            CornerRadius="25"
-            HeightRequest="50"
-            WidthRequest="50"
-            Color="Blue" />
-        <Button/>
-    </VerticalStackLayout>
+    Title="BoxView">
+
+    <ContentPage.Resources>
+        <Style x:Key="SectionTitle" TargetType="Label">
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
+
+        <Style x:Key="SectionDescription" TargetType="Label">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Opacity" Value="0.8" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="24">
+
+            <!--  ============ INTRODUÇÃO ============  -->
+            <VerticalStackLayout Spacing="6">
+                <Label Style="{StaticResource SectionTitle}" Text="BoxView" />
+                <Label Style="{StaticResource SectionDescription}" Text="Desenha um retângulo colorido, com cantos arredondados opcionais. Não mostra texto nem aceita filhos." />
+            </VerticalStackLayout>
+
+            <!--  ============ 1. Color ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="1. Color" />
+                <Label Style="{StaticResource SectionDescription}" Text="Define a cor. Aceita nome, hexadecimal e hexadecimal com transparência (#AARRGGBB). Sem tamanho definido, aparece com cerca de 40 x 40." />
+
+                <HorizontalStackLayout Spacing="12">
+                    <BoxView Color="Red" />
+                    <BoxView Color="Green" />
+                    <BoxView Color="#512BD4" />
+                    <BoxView Color="#80512BD4" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+            <!--  ============ 2. Tamanho ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="2. WidthRequest e HeightRequest" />
+                <Label Style="{StaticResource SectionDescription}" Text="Definem a largura e a altura desejadas." />
+
+                <HorizontalStackLayout Spacing="12">
+                    <BoxView
+                        HeightRequest="40"
+                        WidthRequest="40"
+                        Color="#512BD4" />
+                    <BoxView
+                        HeightRequest="60"
+                        WidthRequest="100"
+                        Color="#2B7BD4" />
+                    <BoxView
+                        HeightRequest="80"
+                        WidthRequest="30"
+                        Color="#D4512B" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+            <!--  ============ 3. CornerRadius ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="3. CornerRadius" />
+                <Label Style="{StaticResource SectionDescription}" Text="Um valor arredonda todos os cantos. Quatro valores seguem a ordem: topo-esquerda, topo-direita, base-esquerda, base-direita. Para um círculo, use a metade do tamanho." />
+
+                <HorizontalStackLayout Spacing="16">
+                    <BoxView
+                        CornerRadius="0"
+                        HeightRequest="80"
+                        WidthRequest="80"
+                        Color="#512BD4" />
+                    <BoxView
+                        CornerRadius="16"
+                        HeightRequest="80"
+                        WidthRequest="80"
+                        Color="#512BD4" />
+                    <BoxView
+                        CornerRadius="40"
+                        HeightRequest="80"
+                        WidthRequest="80"
+                        Color="#512BD4" />
+                    <BoxView
+                        CornerRadius="30,0,0,30"
+                        HeightRequest="80"
+                        WidthRequest="80"
+                        Color="#512BD4" />
+                </HorizontalStackLayout>
+
+                <Label FontAttributes="Italic" Text="0  |  16  |  40 (círculo)  |  30,0,0,30" />
+            </VerticalStackLayout>
+
+            <!--  ============ 4. Divisores ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="4. Divisores" />
+                <Label Style="{StaticResource SectionDescription}" Text="Uso mais comum: linhas finas de 1 de altura (horizontal) ou 1 de largura (vertical)." />
+
+                <Label Text="Seção A" />
+                <BoxView HeightRequest="1" Color="Gray" />
+                <Label Text="Seção B" />
+
+                <HorizontalStackLayout Margin="0,8,0,0" Spacing="12">
+                    <Label Text="Início" VerticalOptions="Center" />
+                    <BoxView
+                        HeightRequest="24"
+                        WidthRequest="1"
+                        Color="Gray" />
+                    <Label Text="Ajuda" VerticalOptions="Center" />
+                    <BoxView
+                        HeightRequest="24"
+                        WidthRequest="1"
+                        Color="Gray" />
+                    <Label Text="Sobre" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+            <!--  ============ 5. Opacity ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="5. Opacity" />
+                <Label Style="{StaticResource SectionDescription}" Text="Transparência de 0 (invisível) a 1 (opaco)." />
+
+                <HorizontalStackLayout Spacing="12">
+                    <BoxView
+                        HeightRequest="50"
+                        Opacity="1"
+                        WidthRequest="50"
+                        Color="#512BD4" />
+                    <BoxView
+                        HeightRequest="50"
+                        Opacity="0.7"
+                        WidthRequest="50"
+                        Color="#512BD4" />
+                    <BoxView
+                        HeightRequest="50"
+                        Opacity="0.4"
+                        WidthRequest="50"
+                        Color="#512BD4" />
+                    <BoxView
+                        HeightRequest="50"
+                        Opacity="0.1"
+                        WidthRequest="50"
+                        Color="#512BD4" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+            <!--  ============ 6. Rotation e Scale ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="6. Rotation e Scale" />
+                <Label Style="{StaticResource SectionDescription}" Text="Rotation gira em graus. Scale aumenta ou diminui. O espaço no layout não muda, por isso há margem entre os itens." />
+
+                <HorizontalStackLayout Padding="20" Spacing="50">
+                    <BoxView
+                        HeightRequest="50"
+                        Rotation="45"
+                        WidthRequest="50"
+                        Color="#512BD4" />
+                    <BoxView
+                        HeightRequest="50"
+                        Scale="1.5"
+                        WidthRequest="50"
+                        Color="#2B7BD4" />
+                    <BoxView
+                        HeightRequest="50"
+                        Scale="0.6"
+                        WidthRequest="50"
+                        Color="#D4512B" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+            <!--  ============ 7. Shadow ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="7. Shadow" />
+                <Label Style="{StaticResource SectionDescription}" Text="Sombra atrás do BoxView. Offset define o deslocamento; Radius, o desfoque." />
+
+                <BoxView
+                    Margin="10"
+                    CornerRadius="12"
+                    HeightRequest="80"
+                    HorizontalOptions="Start"
+                    WidthRequest="120"
+                    Color="#512BD4">
+                    <BoxView.Shadow>
+                        <Shadow
+                            Brush="Black"
+                            Opacity="0.4"
+                            Radius="8"
+                            Offset="4,4" />
+                    </BoxView.Shadow>
+                </BoxView>
+            </VerticalStackLayout>
+
+            <!--  ============ 8. Fundo e sobreposição ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="8. Fundo e sobreposição" />
+                <Label Style="{StaticResource SectionDescription}" Text="Dentro de um Grid, o BoxView preenche a célula. Com outro elemento na mesma célula, ele funciona como fundo (o último do XAML fica por cima)." />
+
+                <Grid HeightRequest="100">
+                    <BoxView CornerRadius="12" Color="#512BD4" />
+                    <Label
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        HorizontalOptions="Center"
+                        Text="Texto sobre o fundo"
+                        TextColor="White"
+                        VerticalOptions="Center" />
+                </Grid>
+
+                <Grid HeightRequest="100">
+                    <BoxView CornerRadius="12" Color="#2B7BD4" />
+                    <Label
+                        FontSize="18"
+                        HorizontalOptions="Center"
+                        Text="Conteúdo escurecido"
+                        TextColor="White"
+                        VerticalOptions="Center" />
+                    <BoxView
+                        CornerRadius="12"
+                        Opacity="0.5"
+                        Color="Black" />
+                </Grid>
+            </VerticalStackLayout>
+
+            <!--  ============ 9. Exemplo real: barra de progresso ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="9. Exemplo real: barra de progresso" />
+                <Label Style="{StaticResource SectionDescription}" Text="Duas colunas proporcionais (7* e 3*) com um BoxView em cada uma: 70% preenchido. Cada lado tem os cantos externos arredondados." />
+
+                <Grid ColumnDefinitions="7*,3*" HeightRequest="14">
+                    <BoxView
+                        Grid.Column="0"
+                        CornerRadius="7,0,7,0"
+                        Color="#512BD4" />
+                    <BoxView
+                        Grid.Column="1"
+                        CornerRadius="0,7,0,7"
+                        Color="#DDDDDD" />
+                </Grid>
+
+                <Label FontAttributes="Italic" Text="70% concluído" />
+            </VerticalStackLayout>
+
+            <!--  ============ 10. Exemplo real: paleta de cores ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="10. Exemplo real: paleta de cores" />
+                <Label Style="{StaticResource SectionDescription}" Text="BoxViews pequenos e arredondados como amostras de cor, em um FlexLayout para quebrar de linha." />
+
+                <FlexLayout Direction="Row" Wrap="Wrap">
+                    <BoxView
+                        Margin="4"
+                        CornerRadius="8"
+                        HeightRequest="48"
+                        WidthRequest="48"
+                        Color="#512BD4" />
+                    <BoxView
+                        Margin="4"
+                        CornerRadius="8"
+                        HeightRequest="48"
+                        WidthRequest="48"
+                        Color="#2B7BD4" />
+                    <BoxView
+                        Margin="4"
+                        CornerRadius="8"
+                        HeightRequest="48"
+                        WidthRequest="48"
+                        Color="#2BD48A" />
+                    <BoxView
+                        Margin="4"
+                        CornerRadius="8"
+                        HeightRequest="48"
+                        WidthRequest="48"
+                        Color="#D4C22B" />
+                    <BoxView
+                        Margin="4"
+                        CornerRadius="8"
+                        HeightRequest="48"
+                        WidthRequest="48"
+                        Color="#D4512B" />
+                    <BoxView
+                        Margin="4"
+                        CornerRadius="8"
+                        HeightRequest="48"
+                        WidthRequest="48"
+                        Color="#D42B8A" />
+                    <BoxView
+                        Margin="4"
+                        CornerRadius="8"
+                        HeightRequest="48"
+                        WidthRequest="48"
+                        Color="#444444" />
+                    <BoxView
+                        Margin="4"
+                        CornerRadius="8"
+                        HeightRequest="48"
+                        WidthRequest="48"
+                        Color="#CCCCCC" />
+                </FlexLayout>
+            </VerticalStackLayout>
+
+            <!--  ============ QUANDO USAR / NÃO USAR ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="Quando usar" />
+                <Label Text="• Divisores e linhas finas" />
+                <Label Text="• Fundo colorido de uma célula ou área" />
+                <Label Text="• Barras de progresso simples" />
+                <Label Text="• Formas básicas (retângulo, círculo)" />
+                <Label Text="• Camadas semitransparentes sobre outro conteúdo" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="Quando NÃO usar" />
+                <Label Text="• Borda ou card com conteúdo dentro: use Border" />
+                <Label Text="• Formas complexas: use Ellipse, Polygon ou Path (Shapes)" />
+                <Label Text="• Ícones e imagens: use Image" />
+                <Label Text="• Barra de progresso real: use ProgressBar" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

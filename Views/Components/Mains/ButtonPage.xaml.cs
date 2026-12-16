@@ -1,24 +1,49 @@
+using System.Windows.Input;
+
 namespace AppMAUIGallery.Views.Components.Mains;
 
 public partial class ButtonPage : ContentPage
 {
-	public ButtonPage()
-	{
-		InitializeComponent();
-	}
+    private int _contador;
 
-    private void Button_Clicked(object sender, EventArgs e)
+    public ICommand SaudarCommand { get; }
+
+    public ButtonPage()
     {
-        lblLog.Text += $"\n Clicado: {DateTime.Now}";
+        InitializeComponent();
+
+        SaudarCommand = new Command<string>(nome =>
+        {
+            lblComando.Text = $"Command executado: Olá, {nome}!";
+        });
+
+        BindingContext = this;
     }
 
-    private void Button_Pressed(object sender, EventArgs e)
+    private void OnContarClicked(object sender, EventArgs e)
     {
-        lblLog.Text += $"\n Precionado: {DateTime.Now}";
+        _contador++;
+        lblContador.Text = $"Cliques: {_contador}";
     }
 
-    private void Button_Released(object sender, EventArgs e)
+    private void OnPressed(object sender, EventArgs e)
     {
-        lblLog.Text += $"\n Liberado: {DateTime.Now}";
+        lblEstado.Text = "Estado: pressionado";
+    }
+
+    private void OnReleased(object sender, EventArgs e)
+    {
+        lblEstado.Text = "Estado: solto";
+    }
+
+    private async void OnSalvarClicked(object sender, EventArgs e)
+    {
+        btnSalvar.IsEnabled = false;
+        btnSalvar.Text = "Salvando...";
+
+        await Task.Delay(2000);
+
+        btnSalvar.Text = "Salvar";
+        btnSalvar.IsEnabled = true;
     }
 }

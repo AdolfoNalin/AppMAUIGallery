@@ -1,61 +1,356 @@
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
     x:Class="AppMAUIGallery.Views.Components.Mains.LabelPageView"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    Title="LabelPageView">
-    <VerticalStackLayout>
-        <Label
-            HorizontalOptions="Center"
-            Text="Welcome to .NET MAUI!"
-            TextColor="#FF0000"
-            TextDecorations="Underline"
-            TextTransform="Uppercase"
-            VerticalOptions="Center" />
+    Title="Label">
 
-        <Label
-            Padding="10"
-            FontAttributes="None"
-            FontFamily="OpenSansSemibold"
-            FontSize="Title"
-            HorizontalOptions="Center"
-            Text="Aqui estou mais um dia" />
+    <ContentPage.Resources>
+        <Style x:Key="SectionTitle" TargetType="Label">
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
 
-        <Label
-            Padding="10"
-            LineBreakMode="TailTruncation"
-            LineHeight="1.2"
-            MaxLines="6"
-            Text=" What is Lorem Ipsum? Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966, when designers at Letraset and James                 Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled                 it to make dummy text for Letraset's Body Type sheets. It has survived not only many decades, but also the                 leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets                 and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions                 of Lorem Ipsum." />
+        <Style x:Key="SectionDescription" TargetType="Label">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Opacity" Value="0.8" />
+        </Style>
 
-        <Label>
-            <Label.FormattedText>
-                <FormattedString>
-                    <Span FontAttributes="Bold" Text="Loten ipslon" />
-                    <Span
-                        BackgroundColor="AliceBlue"
-                        FontAttributes="Bold"
-                        Text=" Não é assim"
-                        TextColor="Blue"
-                        TextDecorations="Underline" />
-                </FormattedString>
-            </Label.FormattedText>
-        </Label>
+        <Style x:Key="Titulo" TargetType="Label">
+            <Setter Property="FontSize" Value="28" />
+            <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
 
-        <Label
-            Padding="10"
-            BackgroundColor="LightBlue"
-            HorizontalOptions="FillAndExpand"
-            HorizontalTextAlignment="Center"
-            Text="Html"
-            VerticalOptions="Center" />
+        <Style x:Key="Subtitulo" TargetType="Label">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="TextColor" Value="#512BD4" />
+        </Style>
 
-        <Label Text="bem vindo ao .NET MAUI &lt;i&gt;Você está gostando do MAUI&lt;/i&gt;" TextType="Html" />
+        <Style x:Key="Corpo" TargetType="Label">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="LineHeight" Value="1.3" />
+        </Style>
 
-        <Label TextType="Html">
-            <Label.Text>
-                <![CDATA[<i> Isso é tudo pessoal</i>]]>
-            </Label.Text>
-        </Label>
+        <Style x:Key="Legenda" TargetType="Label">
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="TextColor" Value="Gray" />
+        </Style>
+    </ContentPage.Resources>
 
-    </VerticalStackLayout>
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="24">
+
+            <!--  ============ INTRODUÇÃO ============  -->
+            <VerticalStackLayout Spacing="6">
+                <Label Style="{StaticResource SectionTitle}" Text="Label" />
+                <Label Style="{StaticResource SectionDescription}" Text="Exibe texto somente leitura. É o controle mais usado em qualquer aplicativo." />
+            </VerticalStackLayout>
+
+            <!--  ============ 1. Text e TextColor ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="1. Text e TextColor" />
+                <Label Style="{StaticResource SectionDescription}" Text="O básico: o texto e a cor dele." />
+
+                <Label Text="Texto padrão" />
+                <Label Text="Texto vermelho" TextColor="Red" />
+                <Label Text="Texto roxo" TextColor="#512BD4" />
+                <Label Text="Primeira linha&#10;Segunda linha (quebra com &amp;#10;)" />
+            </VerticalStackLayout>
+
+            <!--  ============ 2. Fonte ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="2. FontSize, FontAttributes e FontFamily" />
+                <Label Style="{StaticResource SectionDescription}" Text="Tamanho, negrito, itálico e família da fonte. OpenSansSemibold vem registrada no template padrão." />
+
+                <Label FontSize="12" Text="FontSize = 12" />
+                <Label FontSize="20" Text="FontSize = 20" />
+                <Label FontSize="32" Text="FontSize = 32" />
+                <Label FontAttributes="Bold" Text="FontAttributes = Bold" />
+                <Label FontAttributes="Italic" Text="FontAttributes = Italic" />
+                <Label FontAttributes="Bold, Italic" Text="FontAttributes = Bold, Italic" />
+                <Label FontFamily="OpenSansSemibold" Text="FontFamily = OpenSansSemibold" />
+            </VerticalStackLayout>
+
+            <!--  ============ 3. Transformação e decoração ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="3. TextTransform, TextDecorations e CharacterSpacing" />
+                <Label Style="{StaticResource SectionDescription}" Text="Maiúsculas/minúsculas, sublinhado/riscado e espaço entre letras." />
+
+                <Label Text="TextTransform = Uppercase" TextTransform="Uppercase" />
+                <Label Text="TextTransform = Lowercase" TextTransform="Lowercase" />
+                <Label Text="TextDecorations = Underline" TextDecorations="Underline" />
+                <Label Text="TextDecorations = Strikethrough" TextDecorations="Strikethrough" />
+                <Label CharacterSpacing="5" Text="CharacterSpacing = 5" />
+            </VerticalStackLayout>
+
+            <!--  ============ 4. HorizontalTextAlignment ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="4. HorizontalTextAlignment" />
+                <Label Style="{StaticResource SectionDescription}" Text="Alinha o texto DENTRO do Label. O fundo cinza mostra que o controle ocupa a largura toda." />
+
+                <Label
+                    BackgroundColor="#EEEEEE"
+                    HorizontalTextAlignment="Start"
+                    Text="Start (padrão)" />
+                <Label
+                    BackgroundColor="#EEEEEE"
+                    HorizontalTextAlignment="Center"
+                    Text="Center" />
+                <Label
+                    BackgroundColor="#EEEEEE"
+                    HorizontalTextAlignment="End"
+                    Text="End" />
+            </VerticalStackLayout>
+
+            <!--  ============ 5. VerticalTextAlignment ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="5. VerticalTextAlignment" />
+                <Label Style="{StaticResource SectionDescription}" Text="Só faz diferença quando o Label é mais alto que o texto (aqui, HeightRequest = 80)." />
+
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="6">
+                    <Label
+                        Grid.Column="0"
+                        BackgroundColor="#EEEEEE"
+                        HeightRequest="80"
+                        HorizontalTextAlignment="Center"
+                        Text="Start"
+                        VerticalTextAlignment="Start" />
+                    <Label
+                        Grid.Column="1"
+                        BackgroundColor="#EEEEEE"
+                        HeightRequest="80"
+                        HorizontalTextAlignment="Center"
+                        Text="Center"
+                        VerticalTextAlignment="Center" />
+                    <Label
+                        Grid.Column="2"
+                        BackgroundColor="#EEEEEE"
+                        HeightRequest="80"
+                        HorizontalTextAlignment="Center"
+                        Text="End"
+                        VerticalTextAlignment="End" />
+                </Grid>
+            </VerticalStackLayout>
+
+            <!--  ============ 6. HorizontalOptions x HorizontalTextAlignment ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="6. HorizontalOptions x HorizontalTextAlignment" />
+                <Label Style="{StaticResource SectionDescription}" Text="HorizontalOptions posiciona o controle (ele encolhe até o tamanho do texto). HorizontalTextAlignment alinha o texto dentro do controle." />
+
+                <Label
+                    BackgroundColor="#EEEEEE"
+                    HorizontalOptions="Start"
+                    Text="HorizontalOptions = Start" />
+                <Label
+                    BackgroundColor="#EEEEEE"
+                    HorizontalOptions="Center"
+                    Text="HorizontalOptions = Center" />
+                <Label
+                    BackgroundColor="#EEEEEE"
+                    HorizontalOptions="End"
+                    Text="HorizontalOptions = End" />
+            </VerticalStackLayout>
+
+            <!--  ============ 7. LineBreakMode e MaxLines ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="7. LineBreakMode e MaxLines" />
+                <Label Style="{StaticResource SectionDescription}" Text="Define o que acontece quando o texto não cabe. MaxLines limita o número de linhas." />
+
+                <Label FontAttributes="Italic" Text="WordWrap (padrão)" />
+                <Label
+                    BackgroundColor="#EEEEEE"
+                    LineBreakMode="WordWrap"
+                    Text="Este é um texto bem longo para demonstrar o que acontece quando ele não cabe em uma única linha dentro do Label." />
+
+                <Label FontAttributes="Italic" Text="NoWrap (corta o excesso)" />
+                <Label
+                    BackgroundColor="#EEEEEE"
+                    LineBreakMode="NoWrap"
+                    Text="Este é um texto bem longo para demonstrar o que acontece quando ele não cabe em uma única linha dentro do Label." />
+
+                <Label FontAttributes="Italic" Text="TailTruncation com MaxLines = 1" />
+                <Label
+                    BackgroundColor="#EEEEEE"
+                    LineBreakMode="TailTruncation"
+                    MaxLines="1"
+                    Text="Este é um texto bem longo para demonstrar o que acontece quando ele não cabe em uma única linha dentro do Label." />
+
+                <Label FontAttributes="Italic" Text="TailTruncation com MaxLines = 2" />
+                <Label
+                    BackgroundColor="#EEEEEE"
+                    LineBreakMode="TailTruncation"
+                    MaxLines="2"
+                    Text="Este é um texto bem longo para demonstrar o que acontece quando ele não cabe em duas linhas dentro do Label. Ele continua por mais algumas frases só para garantir que a terceira linha seja cortada com reticências no final." />
+
+                <Label FontAttributes="Italic" Text="MiddleTruncation com MaxLines = 1" />
+                <Label
+                    BackgroundColor="#EEEEEE"
+                    LineBreakMode="MiddleTruncation"
+                    MaxLines="1"
+                    Text="arquivo_com_nome_muito_longo_do_relatorio_final_2026.pdf" />
+            </VerticalStackLayout>
+
+            <!--  ============ 8. LineHeight e Padding ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="8. LineHeight e Padding" />
+                <Label Style="{StaticResource SectionDescription}" Text="LineHeight é um multiplicador da altura da linha. Padding cria espaço interno." />
+
+                <Label
+                    BackgroundColor="#EEEEEE"
+                    LineHeight="1"
+                    Text="LineHeight = 1 (normal)&#10;Segunda linha&#10;Terceira linha" />
+                <Label
+                    BackgroundColor="#EEEEEE"
+                    LineHeight="1.8"
+                    Text="LineHeight = 1.8&#10;Segunda linha&#10;Terceira linha" />
+                <Label
+                    Padding="20,12"
+                    BackgroundColor="#EEEEEE"
+                    Text="Padding = 20,12" />
+            </VerticalStackLayout>
+
+            <!--  ============ 9. FormattedText e Span ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="9. FormattedText e Span" />
+                <Label Style="{StaticResource SectionDescription}" Text="Formata trechos do mesmo texto. Um Span também aceita TapGestureRecognizer (link no meio do texto)." />
+
+                <Label>
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="Texto normal, " />
+                            <Span FontAttributes="Bold" Text="negrito, " />
+                            <Span FontAttributes="Italic" Text="itálico, " />
+                            <Span Text="colorido, " TextColor="Red" />
+                            <Span Text="sublinhado, " TextDecorations="Underline" />
+                            <Span FontSize="22" Text="grande." />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+
+                <Label>
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="Saiba mais na " />
+                            <Span
+                                Text="documentação do .NET MAUI"
+                                TextColor="#2B7BD4"
+                                TextDecorations="Underline">
+                                <Span.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnLinkTapped" />
+                                </Span.GestureRecognizers>
+                            </Span>
+                            <Span Text="." />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+            </VerticalStackLayout>
+
+            <!--  ============ 10. TextType Html ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="10. TextType = Html" />
+                <Label Style="{StaticResource SectionDescription}" Text="Interpreta um conjunto limitado de tags HTML. Os sinais de menor e maior precisam ser escritos como &amp;lt; e &amp;gt; dentro do atributo." />
+
+                <Label Text="&lt;b&gt;Negrito&lt;/b&gt;, &lt;i&gt;itálico&lt;/i&gt; e &lt;u&gt;sublinhado&lt;/u&gt;&lt;br&gt;Segunda linha" TextType="Html" />
+            </VerticalStackLayout>
+
+            <!--  ============ 11. Binding ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="11. Binding e StringFormat" />
+                <Label Style="{StaticResource SectionDescription}" Text="O Label pode exibir valores de outros controles. Mexa no Slider: o valor e o tamanho da fonte do texto mudam sem código." />
+
+                <Slider
+                    x:Name="sldTamanho"
+                    Maximum="40"
+                    Minimum="10"
+                    Value="18" />
+
+                <Label Text="{Binding Value, Source={x:Reference sldTamanho}, StringFormat='FontSize = {0:F0}'}" />
+                <Label FontSize="{Binding Value, Source={x:Reference sldTamanho}}" Text="Texto com tamanho dinâmico" />
+            </VerticalStackLayout>
+
+            <!--  ============ 12. Exemplo real: hierarquia de texto ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="12. Exemplo real: hierarquia de texto" />
+                <Label Style="{StaticResource SectionDescription}" Text="Estilos reutilizáveis (Titulo, Subtitulo, Corpo, Legenda) em Resources deixam o visual consistente." />
+
+                <Border
+                    Padding="16"
+                    Stroke="#CCCCCC"
+                    StrokeShape="RoundRectangle 12">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Style="{StaticResource Titulo}" Text="Título da página" />
+                        <Label Style="{StaticResource Subtitulo}" Text="Subtítulo que resume o conteúdo" />
+                        <Label Style="{StaticResource Corpo}" Text="Este é o texto do corpo. Ele usa um tamanho confortável de leitura e uma altura de linha um pouco maior para facilitar a leitura de parágrafos." />
+                        <Label Style="{StaticResource Legenda}" Text="Atualizado em 16/12/2026" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <!--  ============ 13. Exemplo real: selo e mensagens ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="13. Exemplo real: selos e mensagens" />
+                <Label Style="{StaticResource SectionDescription}" Text="Selos (Label dentro de Border) e mensagens de status." />
+
+                <HorizontalStackLayout Spacing="8">
+                    <Border
+                        Padding="10,4"
+                        BackgroundColor="#E8E0FF"
+                        StrokeShape="RoundRectangle 12"
+                        StrokeThickness="0">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="12"
+                            Text="NOVO"
+                            TextColor="#512BD4" />
+                    </Border>
+                    <Border
+                        Padding="10,4"
+                        BackgroundColor="#DFF5E8"
+                        StrokeShape="RoundRectangle 12"
+                        StrokeThickness="0">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="12"
+                            Text="ATIVO"
+                            TextColor="#1B7F4B" />
+                    </Border>
+                    <Border
+                        Padding="10,4"
+                        BackgroundColor="#FDE3E3"
+                        StrokeShape="RoundRectangle 12"
+                        StrokeThickness="0">
+                        <Label
+                            FontAttributes="Bold"
+                            FontSize="12"
+                            Text="ERRO"
+                            TextColor="#C0392B" />
+                    </Border>
+                </HorizontalStackLayout>
+
+                <Label Text="Informação: operação concluída com sucesso." TextColor="#1B7F4B" />
+                <Label Text="Atenção: verifique os dados antes de continuar." TextColor="#B7791F" />
+                <Label Text="Erro: o e-mail informado é inválido." TextColor="#C0392B" />
+            </VerticalStackLayout>
+
+            <!--  ============ QUANDO USAR / NÃO USAR ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="Quando usar" />
+                <Label Text="• Exibir textos que o usuário só lê" />
+                <Label Text="• Rótulos de campos e títulos de seção" />
+                <Label Text="• Valores dinâmicos com binding" />
+                <Label Text="• Textos com partes formatadas ou links (Span)" />
+                <Label Text="• Selos e mensagens de validação" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="Quando NÃO usar" />
+                <Label Text="• Texto digitado pelo usuário: use Entry ou Editor" />
+                <Label Text="• Ação com aparência de botão: use Button" />
+                <Label Text="• Texto selecionável e copiável: use Editor ou Entry com IsReadOnly" />
+                <Label Text="• HTML complexo: use WebView" />
+                <Label Text="• Texto muito longo: coloque dentro de um ScrollView" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

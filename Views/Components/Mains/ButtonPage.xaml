@@ -1,21 +1,286 @@
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
     x:Class="AppMAUIGallery.Views.Components.Mains.ButtonPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    Title="ButtonPage">
-    <VerticalStackLayout Padding="10">
-        <Label x:Name="lblLog" />
-        <Button
-            Clicked="Button_Clicked"
-            ContentLayout="Right, 20"
-            CornerRadius="20"
-            FontAttributes="Bold"
-            HeightRequest="60"
-            HorizontalOptions="Center"
-            ImageSource="dotnet_bot.png"
-            Pressed="Button_Pressed"
-            Released="Button_Released"
-            Text="Clique-me"
-            TextTransform="Lowercase" />
-    </VerticalStackLayout>
+    Title="Button">
+
+    <ContentPage.Resources>
+        <Style x:Key="SectionTitle" TargetType="Label">
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
+
+        <Style x:Key="SectionDescription" TargetType="Label">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Opacity" Value="0.8" />
+        </Style>
+
+        <Style x:Key="PressButton" TargetType="Button">
+            <Setter Property="VisualStateManager.VisualStateGroups">
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal">
+                            <VisualState.Setters>
+                                <Setter Property="Scale" Value="1" />
+                                <Setter Property="Opacity" Value="1" />
+                            </VisualState.Setters>
+                        </VisualState>
+                        <VisualState x:Name="Pressed">
+                            <VisualState.Setters>
+                                <Setter Property="Scale" Value="0.92" />
+                                <Setter Property="Opacity" Value="0.7" />
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter>
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="24">
+
+            <!--  ============ INTRODUÇÃO ============  -->
+            <VerticalStackLayout Spacing="6">
+                <Label Style="{StaticResource SectionTitle}" Text="Button" />
+                <Label Style="{StaticResource SectionDescription}" Text="Botão clicável com texto, imagem ou os dois. Dispara uma ação com o evento Clicked ou com Command." />
+            </VerticalStackLayout>
+
+            <!--  ============ 1. Text, cores ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="1. Text, TextColor e BackgroundColor" />
+                <Label Style="{StaticResource SectionDescription}" Text="O básico: texto, cor do texto e cor de fundo." />
+
+                <Button Text="Botão padrão" />
+                <Button
+                    BackgroundColor="#512BD4"
+                    Text="Botão roxo"
+                    TextColor="White" />
+                <Button
+                    BackgroundColor="#2BD48A"
+                    Text="Botão verde"
+                    TextColor="Black" />
+            </VerticalStackLayout>
+
+            <!--  ============ 2. Fonte ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="2. Fonte e texto" />
+                <Label Style="{StaticResource SectionDescription}" Text="FontSize, FontAttributes, TextTransform e CharacterSpacing." />
+
+                <Button FontSize="20" Text="FontSize = 20" />
+                <Button FontAttributes="Bold" Text="FontAttributes = Bold" />
+                <Button FontAttributes="Italic" Text="FontAttributes = Italic" />
+                <Button Text="TextTransform = Uppercase" TextTransform="Uppercase" />
+                <Button CharacterSpacing="4" Text="CharacterSpacing = 4" />
+            </VerticalStackLayout>
+
+            <!--  ============ 3. Borda e cantos ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="3. BorderColor, BorderWidth e CornerRadius" />
+                <Label Style="{StaticResource SectionDescription}" Text="A borda só aparece com BorderColor e BorderWidth maior que 0. CornerRadius arredonda os cantos." />
+
+                <Button
+                    BackgroundColor="Transparent"
+                    BorderColor="#512BD4"
+                    BorderWidth="2"
+                    CornerRadius="8"
+                    Text="Botão com borda"
+                    TextColor="#512BD4" />
+                <Button
+                    BackgroundColor="#512BD4"
+                    CornerRadius="0"
+                    Text="CornerRadius = 0"
+                    TextColor="White" />
+                <Button
+                    BackgroundColor="#512BD4"
+                    CornerRadius="25"
+                    HeightRequest="50"
+                    Text="CornerRadius = 25 (pílula)"
+                    TextColor="White" />
+            </VerticalStackLayout>
+
+            <!--  ============ 4. Gradiente ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="4. Background (gradiente)" />
+                <Label Style="{StaticResource SectionDescription}" Text="Background aceita um Brush, como um gradiente." />
+
+                <Button
+                    CornerRadius="8"
+                    Text="Botão com gradiente"
+                    TextColor="White">
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Offset="0" Color="#512BD4" />
+                            <GradientStop Offset="1" Color="#2B7BD4" />
+                        </LinearGradientBrush>
+                    </Button.Background>
+                </Button>
+            </VerticalStackLayout>
+
+            <!--  ============ 5. Tamanho e alinhamento ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="5. Tamanho e alinhamento" />
+                <Label Style="{StaticResource SectionDescription}" Text="Por padrão o botão ocupa a largura toda (Fill). Use HorizontalOptions e WidthRequest para mudar." />
+
+                <Button HorizontalOptions="Start" Text="Start" />
+                <Button HorizontalOptions="Center" Text="Center" />
+                <Button HorizontalOptions="End" Text="End" />
+                <Button
+                    HorizontalOptions="Center"
+                    Text="WidthRequest = 250"
+                    WidthRequest="250" />
+                <Button
+                    Padding="30,15"
+                    HorizontalOptions="Center"
+                    Text="Padding = 30,15" />
+                <Button
+                    BackgroundColor="#512BD4"
+                    CornerRadius="28"
+                    FontSize="24"
+                    HeightRequest="56"
+                    HorizontalOptions="Center"
+                    Text="+"
+                    TextColor="White"
+                    WidthRequest="56" />
+            </VerticalStackLayout>
+
+            <!--  ============ 6. IsEnabled ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="6. IsEnabled" />
+                <Label Style="{StaticResource SectionDescription}" Text="Com IsEnabled = False, o botão não responde e fica com aparência de desabilitado." />
+
+                <Button IsEnabled="True" Text="Habilitado" />
+                <Button IsEnabled="False" Text="Desabilitado" />
+            </VerticalStackLayout>
+
+            <!--  ============ 7. Clicked, Pressed e Released ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="7. Clicked, Pressed e Released" />
+                <Label Style="{StaticResource SectionDescription}" Text="Pressed: ao apertar. Released: ao soltar. Clicked: ao completar o clique (solta sobre o botão)." />
+
+                <Button
+                    Clicked="OnContarClicked"
+                    Pressed="OnPressed"
+                    Released="OnReleased"
+                    Text="Clique aqui" />
+
+                <Label
+                    x:Name="lblContador"
+                    FontAttributes="Bold"
+                    Text="Cliques: 0" />
+                <Label
+                    x:Name="lblEstado"
+                    FontAttributes="Italic"
+                    Text="Estado: aguardando" />
+            </VerticalStackLayout>
+
+            <!--  ============ 8. Command e CommandParameter ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="8. Command e CommandParameter" />
+                <Label Style="{StaticResource SectionDescription}" Text="Forma usada no MVVM. O Command é um ICommand e o CommandParameter vai como argumento." />
+
+                <Button
+                    Command="{Binding SaudarCommand}"
+                    CommandParameter="Maria"
+                    Text="Saudar Maria" />
+                <Button
+                    Command="{Binding SaudarCommand}"
+                    CommandParameter="João"
+                    Text="Saudar João" />
+
+                <Label
+                    x:Name="lblComando"
+                    FontAttributes="Italic"
+                    Text="Nenhum comando executado" />
+            </VerticalStackLayout>
+
+            <!--  ============ 9. Imagem ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="9. ImageSource e ContentLayout" />
+                <Label Style="{StaticResource SectionDescription}" Text="ImageSource coloca uma imagem no botão. ContentLayout define a posição (Left, Top, Right, Bottom) e o espaço entre imagem e texto. A imagem dotnet_bot.png existe no template padrão; troque pela sua." />
+
+                <Button
+                    ContentLayout="Left,10"
+                    HorizontalOptions="Start"
+                    ImageSource="dotnet_bot.png"
+                    Text="Esquerda" />
+                <Button
+                    ContentLayout="Right,10"
+                    HorizontalOptions="Start"
+                    ImageSource="dotnet_bot.png"
+                    Text="Direita" />
+                <Button
+                    ContentLayout="Top,6"
+                    HorizontalOptions="Start"
+                    ImageSource="dotnet_bot.png"
+                    Text="Topo" />
+            </VerticalStackLayout>
+
+            <!--  ============ 10. Estados visuais ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="10. Estados visuais (VisualStateManager)" />
+                <Label Style="{StaticResource SectionDescription}" Text="O estilo PressButton (em Resources) diminui e escurece o botão enquanto ele é pressionado." />
+
+                <Button
+                    BackgroundColor="#512BD4"
+                    Style="{StaticResource PressButton}"
+                    Text="Aperte e segure"
+                    TextColor="White" />
+            </VerticalStackLayout>
+
+            <!--  ============ 11. Exemplo real: Salvar e Cancelar ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="11. Exemplo real: Cancelar e Salvar" />
+                <Label Style="{StaticResource SectionDescription}" Text="Dois botões lado a lado com Grid. O principal é preenchido e o secundário só tem borda." />
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Button
+                        Grid.Column="0"
+                        BackgroundColor="Transparent"
+                        BorderColor="Gray"
+                        BorderWidth="1"
+                        Text="Cancelar"
+                        TextColor="Gray" />
+                    <Button
+                        Grid.Column="1"
+                        BackgroundColor="#512BD4"
+                        Text="Salvar"
+                        TextColor="White" />
+                </Grid>
+            </VerticalStackLayout>
+
+            <!--  ============ 12. Exemplo real: estado de carregamento ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="12. Exemplo real: carregando" />
+                <Label Style="{StaticResource SectionDescription}" Text="Ao clicar, o botão desabilita, muda o texto e volta ao normal depois de 2 segundos. Evita cliques duplicados." />
+
+                <Button
+                    x:Name="btnSalvar"
+                    BackgroundColor="#512BD4"
+                    Clicked="OnSalvarClicked"
+                    Text="Salvar"
+                    TextColor="White" />
+            </VerticalStackLayout>
+
+            <!--  ============ QUANDO USAR / NÃO USAR ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="Quando usar" />
+                <Label Text="• Ações explícitas (salvar, enviar, confirmar)" />
+                <Label Text="• Ações secundárias (cancelar, voltar, limpar)" />
+                <Label Text="• Disparar Commands no MVVM" />
+                <Label Text="• Ações com texto claro para o usuário" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="Quando NÃO usar" />
+                <Label Text="• Botão só com ícone: use ImageButton" />
+                <Label Text="• Links e navegação: use Label com TapGestureRecognizer ou Shell" />
+                <Label Text="• Liga/desliga: use Switch" />
+                <Label Text="• Opções de marcar: use CheckBox ou RadioButton" />
+                <Label Text="• Itens de lista: use CollectionView com seleção" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

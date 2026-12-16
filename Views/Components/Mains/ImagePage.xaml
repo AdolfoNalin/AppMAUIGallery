@@ -1,17 +1,356 @@
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage
     x:Class="AppMAUIGallery.Views.Components.Mains.ImagePage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    Title="ImagePage">
-    <VerticalStackLayout>
-        <Image
-            x:Name="Imagem01"
-            Aspect="AspectFit"
-            IsAnimationPlaying="True"
-            IsEnabled="False"
-            IsOpaque="True"
-            IsVisible="True"
-            Source="dotnet_bot.png" />
+    Title="Image">
 
-    </VerticalStackLayout>
+    <ContentPage.Resources>
+        <Style x:Key="SectionTitle" TargetType="Label">
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
+
+        <Style x:Key="SectionDescription" TargetType="Label">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Opacity" Value="0.8" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="24">
+
+            <!--  ============ INTRODUÇÃO ============  -->
+            <VerticalStackLayout Spacing="6">
+                <Label Style="{StaticResource SectionTitle}" Text="Image" />
+                <Label Style="{StaticResource SectionDescription}" Text="Exibe uma imagem. É só visual: não tem Clicked nem Command. A imagem dotnet_bot.png existe no template padrão; troque pela sua se necessário." />
+            </VerticalStackLayout>
+
+            <!--  ============ 1. Source (arquivo local) ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="1. Source (arquivo local)" />
+                <Label Style="{StaticResource SectionDescription}" Text="Arquivo da pasta Resources/Images, referenciado só pelo nome (minúsculas, sem espaços nem hífens)." />
+
+                <Image HeightRequest="100" Source="dotnet_bot.png" />
+            </VerticalStackLayout>
+
+            <!--  ============ 2. Source (URL) e IsLoading ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="2. Source (URL) e IsLoading" />
+                <Label Style="{StaticResource SectionDescription}" Text="Imagem da internet (precisa de conexão). O ActivityIndicator gira enquanto IsLoading for True." />
+
+                <ActivityIndicator HorizontalOptions="Start" IsRunning="{Binding IsLoading, Source={x:Reference imgUrl}}" />
+
+                <Image
+                    x:Name="imgUrl"
+                    Aspect="AspectFill"
+                    BackgroundColor="#EEEEEE"
+                    HeightRequest="150"
+                    Source="https://aka.ms/campus.jpg" />
+            </VerticalStackLayout>
+
+            <!--  ============ 3. Tamanho ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="3. WidthRequest e HeightRequest" />
+                <Label Style="{StaticResource SectionDescription}" Text="Sempre defina o tamanho. Sem isso, a imagem pode assumir o tamanho original." />
+
+                <HorizontalStackLayout Spacing="16">
+                    <Image
+                        BackgroundColor="#EEEEEE"
+                        HeightRequest="40"
+                        Source="dotnet_bot.png"
+                        WidthRequest="40" />
+                    <Image
+                        BackgroundColor="#EEEEEE"
+                        HeightRequest="70"
+                        Source="dotnet_bot.png"
+                        WidthRequest="70" />
+                    <Image
+                        BackgroundColor="#EEEEEE"
+                        HeightRequest="100"
+                        Source="dotnet_bot.png"
+                        WidthRequest="100" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+            <!--  ============ 4. Aspect ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="4. Aspect" />
+                <Label Style="{StaticResource SectionDescription}" Text="Como a imagem se ajusta ao espaço. O fundo cinza mostra a área do controle (80 de altura, coluna inteira de largura)." />
+
+                <Grid
+                    ColumnDefinitions="*,*"
+                    ColumnSpacing="8"
+                    RowDefinitions="Auto,Auto,Auto,Auto"
+                    RowSpacing="4">
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        FontSize="12"
+                        Text="AspectFit (padrão)" />
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        FontSize="12"
+                        Text="AspectFill" />
+                    <Image
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Aspect="AspectFit"
+                        BackgroundColor="#EEEEEE"
+                        HeightRequest="80"
+                        Source="dotnet_bot.png" />
+                    <Image
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Aspect="AspectFill"
+                        BackgroundColor="#EEEEEE"
+                        HeightRequest="80"
+                        Source="dotnet_bot.png" />
+
+                    <Label
+                        Grid.Row="2"
+                        Grid.Column="0"
+                        FontSize="12"
+                        Text="Fill (distorce)" />
+                    <Label
+                        Grid.Row="2"
+                        Grid.Column="1"
+                        FontSize="12"
+                        Text="Center" />
+                    <Image
+                        Grid.Row="3"
+                        Grid.Column="0"
+                        Aspect="Fill"
+                        BackgroundColor="#EEEEEE"
+                        HeightRequest="80"
+                        Source="dotnet_bot.png" />
+                    <Image
+                        Grid.Row="3"
+                        Grid.Column="1"
+                        Aspect="Center"
+                        BackgroundColor="#EEEEEE"
+                        HeightRequest="80"
+                        Source="dotnet_bot.png" />
+                </Grid>
+            </VerticalStackLayout>
+
+            <!--  ============ 5. Formas com Border ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="5. Formas com Border" />
+                <Label Style="{StaticResource SectionDescription}" Text="Para círculo ou cantos arredondados, coloque o Image dentro de um Border com StrokeShape. Use Aspect = AspectFill para preencher a forma." />
+
+                <HorizontalStackLayout Spacing="20">
+                    <Border
+                        BackgroundColor="#EEEEEE"
+                        HeightRequest="80"
+                        Stroke="#512BD4"
+                        StrokeShape="Ellipse"
+                        StrokeThickness="3"
+                        WidthRequest="80">
+                        <Image Aspect="AspectFill" Source="dotnet_bot.png" />
+                    </Border>
+
+                    <Border
+                        BackgroundColor="#EEEEEE"
+                        HeightRequest="80"
+                        Stroke="#512BD4"
+                        StrokeShape="RoundRectangle 16"
+                        StrokeThickness="3"
+                        WidthRequest="80">
+                        <Image Aspect="AspectFill" Source="dotnet_bot.png" />
+                    </Border>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+            <!--  ============ 6. Alinhamento ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="6. HorizontalOptions" />
+                <Label Style="{StaticResource SectionDescription}" Text="Posição horizontal da imagem dentro do espaço disponível." />
+
+                <Image
+                    BackgroundColor="#EEEEEE"
+                    HeightRequest="50"
+                    HorizontalOptions="Start"
+                    Source="dotnet_bot.png"
+                    WidthRequest="50" />
+                <Image
+                    BackgroundColor="#EEEEEE"
+                    HeightRequest="50"
+                    HorizontalOptions="Center"
+                    Source="dotnet_bot.png"
+                    WidthRequest="50" />
+                <Image
+                    BackgroundColor="#EEEEEE"
+                    HeightRequest="50"
+                    HorizontalOptions="End"
+                    Source="dotnet_bot.png"
+                    WidthRequest="50" />
+            </VerticalStackLayout>
+
+            <!--  ============ 7. Opacity, Rotation e Scale ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="7. Opacity, Rotation e Scale" />
+                <Label Style="{StaticResource SectionDescription}" Text="Transparência, rotação em graus e escala. O espaço no layout não muda, por isso há folga entre os itens." />
+
+                <HorizontalStackLayout Padding="20" Spacing="40">
+                    <Image
+                        HeightRequest="60"
+                        Opacity="0.4"
+                        Source="dotnet_bot.png"
+                        WidthRequest="60" />
+                    <Image
+                        HeightRequest="60"
+                        Rotation="30"
+                        Source="dotnet_bot.png"
+                        WidthRequest="60" />
+                    <Image
+                        HeightRequest="60"
+                        Scale="1.4"
+                        Source="dotnet_bot.png"
+                        WidthRequest="60" />
+                </HorizontalStackLayout>
+
+                <Label FontAttributes="Italic" Text="Opacity 0.4  |  Rotation 30  |  Scale 1.4" />
+            </VerticalStackLayout>
+
+            <!--  ============ 8. Imagem clicável ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="8. Imagem clicável (TapGestureRecognizer)" />
+                <Label Style="{StaticResource SectionDescription}" Text="O Image não tem Clicked. Para reagir ao toque, adicione um TapGestureRecognizer." />
+
+                <Image
+                    BackgroundColor="#EEEEEE"
+                    HeightRequest="80"
+                    HorizontalOptions="Start"
+                    Source="dotnet_bot.png"
+                    WidthRequest="80">
+                    <Image.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnImagemTapped" />
+                    </Image.GestureRecognizers>
+                </Image>
+
+                <Label
+                    x:Name="lblToques"
+                    FontAttributes="Bold"
+                    Text="Toques na imagem: 0" />
+            </VerticalStackLayout>
+
+            <!--  ============ 9. Trocar o Source ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="9. Trocar o Source em tempo de execução" />
+                <Label Style="{StaticResource SectionDescription}" Text="O Source pode ser alterado pelo código. Aqui o botão alterna entre um arquivo e um ícone de fonte." />
+
+                <Image
+                    x:Name="imgTroca"
+                    BackgroundColor="#EEEEEE"
+                    HeightRequest="80"
+                    HorizontalOptions="Start"
+                    Source="dotnet_bot.png"
+                    WidthRequest="80" />
+
+                <Button
+                    Clicked="OnTrocarClicked"
+                    HorizontalOptions="Start"
+                    Text="Trocar imagem" />
+            </VerticalStackLayout>
+
+            <!--  ============ 10. Acessibilidade ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="10. Acessibilidade" />
+                <Label Style="{StaticResource SectionDescription}" Text="SemanticProperties.Description diz aos leitores de tela o que a imagem representa." />
+
+                <Image
+                    HeightRequest="80"
+                    HorizontalOptions="Start"
+                    SemanticProperties.Description="Mascote do .NET, um robô roxo"
+                    Source="dotnet_bot.png" />
+            </VerticalStackLayout>
+
+            <!--  ============ 11. Exemplo real: card com imagem ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="11. Exemplo real: card com imagem" />
+                <Label Style="{StaticResource SectionDescription}" Text="Banner com AspectFill no topo e textos embaixo, dentro de um Border com cantos arredondados." />
+
+                <Border
+                    Stroke="#CCCCCC"
+                    StrokeShape="RoundRectangle 12"
+                    StrokeThickness="1">
+                    <VerticalStackLayout>
+                        <Image
+                            Aspect="AspectFill"
+                            BackgroundColor="#EEEEEE"
+                            HeightRequest="140"
+                            Source="https://aka.ms/campus.jpg" />
+                        <VerticalStackLayout Padding="12" Spacing="4">
+                            <Label
+                                FontAttributes="Bold"
+                                FontSize="18"
+                                Text="Título do card" />
+                            <Label
+                                Opacity="0.8"
+                                Text="Descrição curta do conteúdo que aparece abaixo da imagem."
+                                TextColor="Gray" />
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+
+            <!--  ============ 12. Exemplo real: avatar com nome ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="12. Exemplo real: avatar com nome" />
+                <Label Style="{StaticResource SectionDescription}" Text="Avatar circular (Border + Ellipse) ao lado de dois textos, usando Grid." />
+
+                <Grid
+                    ColumnDefinitions="Auto,*"
+                    ColumnSpacing="12"
+                    RowDefinitions="Auto,Auto"
+                    RowSpacing="2">
+                    <Border
+                        Grid.Row="0"
+                        Grid.RowSpan="2"
+                        Grid.Column="0"
+                        BackgroundColor="#EEEEEE"
+                        HeightRequest="56"
+                        Stroke="#512BD4"
+                        StrokeShape="Ellipse"
+                        StrokeThickness="2"
+                        WidthRequest="56">
+                        <Image Aspect="AspectFill" Source="dotnet_bot.png" />
+                    </Border>
+                    <Label
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        FontAttributes="Bold"
+                        Text="Maria Silva"
+                        VerticalOptions="End" />
+                    <Label
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Opacity="0.7"
+                        Text="maria@exemplo.com"
+                        VerticalOptions="Start" />
+                </Grid>
+            </VerticalStackLayout>
+
+            <!--  ============ QUANDO USAR / NÃO USAR ============  -->
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="Quando usar" />
+                <Label Text="• Exibir logos, fotos, banners e ilustrações" />
+                <Label Text="• Avatares e miniaturas em cards e listas" />
+                <Label Text="• Imagens vindas da internet" />
+                <Label Text="• Imagem com toque simples (TapGestureRecognizer)" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="8">
+                <Label Style="{StaticResource SectionTitle}" Text="Quando NÃO usar" />
+                <Label Text="• Botão com imagem: use ImageButton" />
+                <Label Text="• Botão com texto e imagem: use Button com ImageSource" />
+                <Label Text="• Cores sólidas e linhas: use BoxView ou Border" />
+                <Label Text="• Desenhos vetoriais: use Shapes ou GraphicsView" />
+                <Label Text="• Imagens muito grandes em listas: reduza o arquivo antes" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
