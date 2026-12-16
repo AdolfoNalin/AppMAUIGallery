@@ -5,6 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     Title="StackLayout">
 
+<<<<<<< HEAD
     <ContentPage.Resources>
         <Style x:Key="SectionTitle" TargetType="Label">
             <Setter Property="FontSize" Value="20" />
@@ -243,4 +244,19 @@
 
         </VerticalStackLayout>
     </ScrollView>
+=======
+    <StackLayout Orientation="Vertical" Spacing="10" Padding="20">
+        <Label Text="Ola mundo" />
+
+        <StackLayout Orientation="Horizontal" Spacing="10">
+            <Button Text="Ola mundo" />
+            <Button Text="Ola mundo" />
+        </StackLayout>
+
+        <Button
+            HeightRequest="100"
+            Text="Ola mundo"
+            WidthRequest="200" />
+    </StackLayout>
+>>>>>>> 9bfabc3ddadc9f62805cbeccecd8fbf226d9aedf
 </ContentPage>
