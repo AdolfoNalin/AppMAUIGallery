@@ -1,6 +1,7 @@
 ﻿using AppMAUIGallery.Models;
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 using AppMAUIGallery.Views.Components.Forms;
 using AppMAUIGallery.Views.Components.Mains;
 using AppMAUIGallery.Views.Components.Visuals;
@@ -10,6 +11,9 @@ using AppMAUIGallery.Views.Components.Mains;
 =======
 using AppMAUIGallery.Views.Components.Mains;
 >>>>>>> 9bfabc3ddadc9f62805cbeccecd8fbf226d9aedf
+=======
+using AppMAUIGallery.Views.Components.Mains;
+>>>>>>> ef6ca17c001850d25916b2160b21be06d86ea2a5
 using AppMAUIGallery.Views.Layouts;
 
 namespace AppMAUIGallery.Repository
@@ -93,6 +97,7 @@ namespace AppMAUIGallery.Repository
                         //    Description = "A control that displays a collection of data items in a flexible layout.",
                         //    //Page = new Views.Data.CollectionViewPage()
                         //}
+<<<<<<< HEAD
                         new Component
                         {
                             Title = "Label",
@@ -241,6 +246,9 @@ namespace AppMAUIGallery.Repository
 >>>>>>> 9bfabc3ddadc9f62805cbeccecd8fbf226d9aedf
 =======
 >>>>>>> 9bfabc3ddadc9f62805cbeccecd8fbf226d9aedf
+=======
+                    }
+>>>>>>> ef6ca17c001850d25916b2160b21be06d86ea2a5
                 }
             };
         }

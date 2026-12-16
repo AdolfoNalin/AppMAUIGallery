@@ -5,6 +5,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     Title="AbsoluteLayout">
 
     <ContentPage.Resources>
@@ -230,6 +231,8 @@
 =======
 =======
 >>>>>>> 9bfabc3ddadc9f62805cbeccecd8fbf226d9aedf
+=======
+>>>>>>> ef6ca17c001850d25916b2160b21be06d86ea2a5
     Title="AbsoluteLayoutPage">
 
     <AbsoluteLayout >
@@ -251,7 +254,10 @@
         <BoxView AbsoluteLayout.LayoutBounds="250,300,50,50" Color="Aqua" />
     </AbsoluteLayout>
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 9bfabc3ddadc9f62805cbeccecd8fbf226d9aedf
 =======
 >>>>>>> 9bfabc3ddadc9f62805cbeccecd8fbf226d9aedf
+=======
+>>>>>>> ef6ca17c001850d25916b2160b21be06d86ea2a5
 </ContentPage>

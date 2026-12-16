@@ -4,6 +4,7 @@
     <IsFirstTimeProjectOpen>False</IsFirstTimeProjectOpen>
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     <ActiveDebugFramework>net10.0-android</ActiveDebugFramework>
     <ActiveDebugProfile>Samsung SM-A356E (Android 16.0 – API 36)</ActiveDebugProfile>
     <SelectedPlatformGroup>PhysicalDevice</SelectedPlatformGroup>
@@ -22,6 +23,10 @@
     <ActiveDebugFramework>net10.0-windows10.0.19041.0</ActiveDebugFramework>
     <ActiveDebugProfile>Windows Machine</ActiveDebugProfile>
 >>>>>>> 9bfabc3ddadc9f62805cbeccecd8fbf226d9aedf
+=======
+    <ActiveDebugFramework>net10.0-windows10.0.19041.0</ActiveDebugFramework>
+    <ActiveDebugProfile>Windows Machine</ActiveDebugProfile>
+>>>>>>> ef6ca17c001850d25916b2160b21be06d86ea2a5
   </PropertyGroup>
   <ItemGroup>
     <None Update="App.xaml">

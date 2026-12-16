@@ -15,6 +15,9 @@
             HeightRequest="50"
             WidthRequest="50"
             Color="Blue" />
+<<<<<<< HEAD
         <Button/>
+=======
+>>>>>>> ef6ca17c001850d25916b2160b21be06d86ea2a5
     </VerticalStackLayout>
 </ContentPage>
