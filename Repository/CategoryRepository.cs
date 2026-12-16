@@ -1,7 +1,11 @@
 ﻿using AppMAUIGallery.Models;
+<<<<<<< HEAD
 using AppMAUIGallery.Views.Components.Forms;
 using AppMAUIGallery.Views.Components.Mains;
 using AppMAUIGallery.Views.Components.Visuals;
+=======
+using AppMAUIGallery.Views.Components.Mains;
+>>>>>>> 9bfabc3ddadc9f62805cbeccecd8fbf226d9aedf
 using AppMAUIGallery.Views.Layouts;
 
 namespace AppMAUIGallery.Repository
@@ -110,6 +114,7 @@ namespace AppMAUIGallery.Repository
                             Page = typeof(ImageButtonPage)
                         }
                     }
+<<<<<<< HEAD
                 },
                 new Category
                 {
@@ -227,6 +232,8 @@ namespace AppMAUIGallery.Repository
                             Page = typeof(PickerPage)
                         }
                     }
+=======
+>>>>>>> 9bfabc3ddadc9f62805cbeccecd8fbf226d9aedf
                 }
             };
         }
