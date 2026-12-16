@@ -54,7 +54,11 @@
 
 		<!-- Splash Screen -->
 <<<<<<< HEAD
+<<<<<<< HEAD
 		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#F9F9F9" BaseSize="200,200" />
+=======
+		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#F9F9F9" BaseSize="154,188" />
+>>>>>>> 9bfabc3ddadc9f62805cbeccecd8fbf226d9aedf
 =======
 		<MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#F9F9F9" BaseSize="154,188" />
 >>>>>>> 9bfabc3ddadc9f62805cbeccecd8fbf226d9aedf
@@ -77,9 +81,12 @@
 
 	<ItemGroup>
 <<<<<<< HEAD
+<<<<<<< HEAD
 	  <Compile Update="Views\Components\Forms\DatePickerPage.xaml.cs">
 	    <DependentUpon>DatePickerPage.xaml</DependentUpon>
 	  </Compile>
+=======
+>>>>>>> 9bfabc3ddadc9f62805cbeccecd8fbf226d9aedf
 =======
 >>>>>>> 9bfabc3ddadc9f62805cbeccecd8fbf226d9aedf
 	  <Compile Update="Views\Components\Mains\ImagePage.xaml.cs">
@@ -88,6 +95,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+<<<<<<< HEAD
 <<<<<<< HEAD
 	  <MauiXaml Update="Views\Components\Forms\CheckBoxPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
@@ -124,6 +132,8 @@
 	  </MauiXaml>
 =======
 >>>>>>> 9bfabc3ddadc9f62805cbeccecd8fbf226d9aedf
+=======
+>>>>>>> 9bfabc3ddadc9f62805cbeccecd8fbf226d9aedf
 	  <MauiXaml Update="Views\Components\Mains\BoxViewPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
@@ -140,6 +150,7 @@
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 <<<<<<< HEAD
+<<<<<<< HEAD
 	  <MauiXaml Update="Views\Components\Visuals\BorderPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
@@ -149,6 +160,8 @@
 	  <MauiXaml Update="Views\Components\Visuals\ShadowPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+=======
+>>>>>>> 9bfabc3ddadc9f62805cbeccecd8fbf226d9aedf
 =======
 >>>>>>> 9bfabc3ddadc9f62805cbeccecd8fbf226d9aedf
 	  <MauiXaml Update="Views\FlyoutMenu.xaml">
@@ -175,10 +188,13 @@
 	</ItemGroup>
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 	<PropertyGroup>
 		<MauiXamlHotReload>Runtime</MauiXamlHotReload>
 	</PropertyGroup>
 	
+=======
+>>>>>>> 9bfabc3ddadc9f62805cbeccecd8fbf226d9aedf
 =======
 >>>>>>> 9bfabc3ddadc9f62805cbeccecd8fbf226d9aedf
 </Project>

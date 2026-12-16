@@ -6,6 +6,7 @@
     Title="StackLayout">
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     <ContentPage.Resources>
         <Style x:Key="SectionTitle" TargetType="Label">
             <Setter Property="FontSize" Value="20" />
@@ -245,6 +246,8 @@
         </VerticalStackLayout>
     </ScrollView>
 =======
+=======
+>>>>>>> 9bfabc3ddadc9f62805cbeccecd8fbf226d9aedf
     <StackLayout Orientation="Vertical" Spacing="10" Padding="20">
         <Label Text="Ola mundo" />
 
@@ -258,5 +261,8 @@
             Text="Ola mundo"
             WidthRequest="200" />
     </StackLayout>
+<<<<<<< HEAD
+>>>>>>> 9bfabc3ddadc9f62805cbeccecd8fbf226d9aedf
+=======
 >>>>>>> 9bfabc3ddadc9f62805cbeccecd8fbf226d9aedf
 </ContentPage>

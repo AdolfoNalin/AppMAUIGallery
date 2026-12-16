@@ -4,6 +4,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
 <<<<<<< HEAD
+<<<<<<< HEAD
     Title="AbsoluteLayout">
 
     <ContentPage.Resources>
@@ -227,6 +228,8 @@
         </VerticalStackLayout>
     </ScrollView>
 =======
+=======
+>>>>>>> 9bfabc3ddadc9f62805cbeccecd8fbf226d9aedf
     Title="AbsoluteLayoutPage">
 
     <AbsoluteLayout >
@@ -247,5 +250,8 @@
         <BoxView AbsoluteLayout.LayoutBounds="225,275,50,50" Color="Gray" />
         <BoxView AbsoluteLayout.LayoutBounds="250,300,50,50" Color="Aqua" />
     </AbsoluteLayout>
+<<<<<<< HEAD
+>>>>>>> 9bfabc3ddadc9f62805cbeccecd8fbf226d9aedf
+=======
 >>>>>>> 9bfabc3ddadc9f62805cbeccecd8fbf226d9aedf
 </ContentPage>

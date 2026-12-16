@@ -4,6 +4,7 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
 <<<<<<< HEAD
+<<<<<<< HEAD
     Title="FlexLayout">
 
     <ContentPage.Resources>
@@ -385,6 +386,8 @@
         </VerticalStackLayout>
     </ScrollView>
 =======
+=======
+>>>>>>> 9bfabc3ddadc9f62805cbeccecd8fbf226d9aedf
     Title="FlexLayoutPage">
 
     <VerticalStackLayout>
@@ -450,5 +453,8 @@
 
         </FlexLayout>
     </VerticalStackLayout>
+<<<<<<< HEAD
+>>>>>>> 9bfabc3ddadc9f62805cbeccecd8fbf226d9aedf
+=======
 >>>>>>> 9bfabc3ddadc9f62805cbeccecd8fbf226d9aedf
 </ContentPage>
